@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://simply-banh-mi.vercel.app/sitemap.xml
