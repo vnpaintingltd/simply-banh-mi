@@ -50,9 +50,9 @@ window.SIMPLY_BANH_MI_DATA = {
   categories: [
     { id: "all", label: "All Dishes" },
     { id: "banh-mi", label: "Artisanal Banh Mi" },
-    { id: "pho", label: "Vietnamese Pho" },
+    { id: "pho", label: "Pho & Noodle Soups" },
     { id: "noodle-bowls", label: "Noodle Bowls" },
-    { id: "treats", label: "Rolls, Flan & Coffee" }
+    { id: "treats", label: "Rolls, Dumplings & Treats" }
   ],
 
   items: [
@@ -153,9 +153,25 @@ window.SIMPLY_BANH_MI_DATA = {
       featured: false
     },
     {
+      id: "banh-mi-xiu-mai",
+      category: "banh-mi",
+      categoryLabel: "Artisanal Banh Mi",
+      name: "Banh Mi Xiu Mai",
+      subtitle: "Bánh Mì Xíu Mại · Vietnamese Meatball Banh Mi",
+      inStorePrice: 15.0,
+      deliveryPrice: null,
+      description:
+        "Homemade tender Vietnamese pork meatballs simmered in rich tomato sauce on a daily baked baguette with house-made mayo, crisp cucumber, pickled daikon and carrot, and fresh coriander.",
+      image: "/assets/images/menu/banh-mi-xiu-mai.jpg",
+      badge: "House Special",
+      tags: ["Homemade Meatballs", "Daily Baked Baguette"],
+      vegetarian: false,
+      featured: true
+    },
+    {
       id: "traditional-beef-pho",
       category: "pho",
-      categoryLabel: "Vietnamese Pho",
+      categoryLabel: "Pho & Noodle Soups",
       name: "Traditional Beef Pho",
       subtitle: "Phở Bò Truyền Thống",
       inStorePrice: 18.0,
@@ -170,6 +186,38 @@ window.SIMPLY_BANH_MI_DATA = {
         label: "Add Beef Meatballs",
         price: 1.0
       },
+      vegetarian: false,
+      featured: true
+    },
+    {
+      id: "bun-bo-hue",
+      category: "pho",
+      categoryLabel: "Pho & Noodle Soups",
+      name: "Bun Bo Hue",
+      subtitle: "Spicy Beef Noodle Soup · Bún Bò Huế",
+      inStorePrice: 20.0,
+      deliveryPrice: null,
+      description:
+        "Aromatic central Vietnamese spicy lemongrass beef noodle soup with thick rice vermicelli, tender sliced beef, Vietnamese pork sausage (chả lụa), spring onions, and crisp sliced onion ribbons.",
+      image: "/assets/images/menu/bun-bo-hue.jpg",
+      badge: "Spicy Signature",
+      tags: ["Lemongrass Broth"],
+      vegetarian: false,
+      featured: true
+    },
+    {
+      id: "kuy-teav",
+      category: "pho",
+      categoryLabel: "Pho & Noodle Soups",
+      name: "Kuy Teav",
+      subtitle: "Vietnamese Clear Noodle Soup · Hủ Tiếu",
+      inStorePrice: 20.0,
+      deliveryPrice: null,
+      description:
+        "Delicate slow-simmered clear savoury broth poured over silky rice noodles with tender sliced pork, sweet prawns, fresh garlic chives, bean sprouts, and crispy shallots.",
+      image: "/assets/images/menu/kuy-teav.jpg",
+      badge: "Chef's Soup",
+      tags: ["Clear Savoury Broth"],
       vegetarian: false,
       featured: true
     },
@@ -208,14 +256,14 @@ window.SIMPLY_BANH_MI_DATA = {
     {
       id: "summer-rolls",
       category: "treats",
-      categoryLabel: "Rolls, Flan & Coffee",
+      categoryLabel: "Rolls, Dumplings & Treats",
       name: "Fresh Summer Rolls (2 Pack)",
       subtitle: "Gỏi Cuốn Tôm Thịt",
       inStorePrice: 8.0,
       deliveryPrice: 10.4,
       description:
         "Your choice of prawn or pork with rice noodles, crisp lettuce, carrot, and fresh coriander hand-rolled in translucent rice paper, served with Virginia's secret peanut dipping sauce.",
-      image: "/assets/images/menu/summer-rolls.jpg",
+      image: "/assets/images/menu/summer-rolls.jpg?v=2",
       badge: null,
       tags: ["Choice of Prawn or Pork", "2 Rolls"],
       variantOptions: ["Prawn", "Pork"],
@@ -223,13 +271,35 @@ window.SIMPLY_BANH_MI_DATA = {
       featured: true
     },
     {
+      id: "dumplings",
+      category: "treats",
+      categoryLabel: "Rolls, Dumplings & Treats",
+      name: "Dumplings",
+      subtitle: "Chicken or Pork · 5 pcs ($7) or 10 pcs ($14)",
+      inStorePrice: 7.0,
+      deliveryPrice: null,
+      description:
+        "Juicy handcrafted dumplings served hot with house dipping sauce. Choose Chicken or Pork in a 5-piece ($7.00) or 10-piece ($14.00) serving.",
+      image: "/assets/images/menu/dumplings.jpg",
+      badge: "5 or 10 pcs",
+      tags: ["Chicken or Pork"],
+      sizeOptions: [
+        { label: "5 pcs", price: 7.0 },
+        { label: "10 pcs", price: 14.0 }
+      ],
+      variantOptions: ["Chicken", "Pork"],
+      vegetarian: false,
+      featured: true
+    },
+    {
       id: "virginias-caramel-flan",
       category: "treats",
-      categoryLabel: "Rolls, Flan & Coffee",
+      categoryLabel: "Rolls, Dumplings & Treats",
       name: "Virginia's Caramel Flan",
       subtitle: "Bánh Flan Cốt Dừa",
       inStorePrice: 6.5,
       deliveryPrice: null,
+      inStoreExclusive: true,
       description:
         "Silky, rich caramelised custard crafted from Virginia's beloved family recipe. Recommended alongside an iced Vietnamese coffee.",
       image: "/assets/images/editorial-flan-coffee.jpg",
@@ -242,7 +312,7 @@ window.SIMPLY_BANH_MI_DATA = {
     {
       id: "vietnamese-coffee",
       category: "treats",
-      categoryLabel: "Rolls, Flan & Coffee",
+      categoryLabel: "Rolls, Dumplings & Treats",
       name: "Vietnamese Coffee",
       subtitle: "Cà Phê Sữa Nóng / Đá",
       inStorePrice: 5.5,

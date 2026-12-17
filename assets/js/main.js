@@ -216,14 +216,18 @@
     const isDelivery = options.mode === "delivery";
     const price = isDelivery ? item.deliveryPrice : item.inStorePrice;
     const isUnavailableDelivery = isDelivery && price === null;
+    const displayInStorePrice =
+      item.sizeOptions && item.sizeOptions.length ? item.sizeOptions[0].price : item.inStorePrice;
 
     const badgeHTML = item.badge
       ? `<span class="dish-card__badge">${item.badge}</span>`
       : "";
 
     const priceHTML = isUnavailableDelivery
-      ? `<span class="dish-card__price dish-card__price--muted">In-Store Only · ${formatPrice(item.inStorePrice)}</span>`
-      : `<span class="dish-card__price" data-card-price>${formatPrice(price)}</span>`;
+      ? `<span class="dish-card__price dish-card__price--muted" data-card-price>${
+          item.inStoreExclusive ? "In-Store Only" : "In-Store"
+        } · ${formatPrice(displayInStorePrice)}</span>`
+      : `<span class="dish-card__price" data-card-price>${formatPrice(displayInStorePrice)}</span>`;
 
     const tagsHTML = (item.tags || [])
       .map((t) => {
@@ -234,6 +238,17 @@
 
     let controlsHTML = "";
     if (options.interactive) {
+      const sizesHTML = item.sizeOptions
+        ? `<div class="variant-group size-group" role="group" aria-label="Choose ${item.name} size">
+            ${item.sizeOptions
+              .map(
+                (s, idx) =>
+                  `<button type="button" class="variant-btn ${idx === 0 ? "is-active" : ""}" data-size-label="${s.label}" data-size-price="${s.price}">${s.label} · ${formatPrice(s.price)}</button>`
+              )
+              .join("")}
+          </div>`
+        : "";
+
       const variantsHTML = item.variantOptions
         ? `<div class="variant-group" role="group" aria-label="Choose ${item.name} option">
             ${item.variantOptions
@@ -253,12 +268,12 @@
         : "";
 
       const optionsRow =
-        variantsHTML || addonHTML
-          ? `<div class="dish-card__options">${variantsHTML}${addonHTML}</div>`
+        sizesHTML || variantsHTML || addonHTML
+          ? `<div class="dish-card__options">${sizesHTML}${variantsHTML}${addonHTML}</div>`
           : "";
 
       const btnLabel = isUnavailableDelivery
-        ? `Add for Counter Pickup (${formatPrice(item.inStorePrice)})`
+        ? `Add for Counter Pickup (${formatPrice(displayInStorePrice)})`
         : "Add to Takeaway List";
 
       controlsHTML = `
@@ -441,6 +456,32 @@
         btn.addEventListener("click", () => {
           btns.forEach((b) => b.classList.remove("is-active"));
           btn.classList.add("is-active");
+
+          if (btn.dataset.sizePrice) {
+            const card = btn.closest(".dish-card");
+            const item = DATA.items.find((i) => i.id === card.dataset.dishId);
+            const newPrice = Number(btn.dataset.sizePrice);
+            const priceEl = card.querySelector("[data-card-price]");
+            if (priceEl) {
+              if (pricingMode === "delivery" && item && item.deliveryPrice === null) {
+                priceEl.textContent = `${
+                  item.inStoreExclusive ? "In-Store Only" : "In-Store"
+                } · ${formatPrice(newPrice)}`;
+              } else {
+                priceEl.textContent = formatPrice(newPrice);
+              }
+            }
+            const addBtn = card.querySelector("[data-add-item]");
+            if (
+              addBtn &&
+              pricingMode === "delivery" &&
+              item &&
+              item.deliveryPrice === null &&
+              !addBtn.classList.contains("is-added")
+            ) {
+              addBtn.textContent = `Add for Counter Pickup (${formatPrice(newPrice)})`;
+            }
+          }
         });
       });
     });
@@ -470,15 +511,20 @@
         const item = DATA.items.find((i) => i.id === btn.dataset.addItem);
         if (!item) return;
 
-        const activeVar = card.querySelector(".variant-btn.is-active");
-        const variant = activeVar ? activeVar.dataset.variant : null;
+        const activeSize = card.querySelector(".variant-btn[data-size-label].is-active");
+        const sizeLabel = activeSize ? activeSize.dataset.sizeLabel : null;
+        const sizePrice = activeSize ? Number(activeSize.dataset.sizePrice) : item.inStorePrice;
+
+        const activeVar = card.querySelector(".variant-btn[data-variant].is-active");
+        const flavourLabel = activeVar ? activeVar.dataset.variant : null;
+        const variant = [sizeLabel, flavourLabel].filter(Boolean).join(" · ") || null;
 
         const addonBox = card.querySelector("[data-addon-id]");
         const hasAddon = addonBox && addonBox.checked;
         const addonLabel = hasAddon ? addonBox.dataset.addonLabel : null;
         const addonPrice = hasAddon ? Number(addonBox.dataset.addonPrice) : 0;
 
-        const unitPrice = item.inStorePrice + addonPrice;
+        const unitPrice = sizePrice + addonPrice;
         const key = `${item.id}::${variant || ""}::${hasAddon ? "addon" : ""}`;
 
         const existing = orderList.find((o) => o.key === key);
