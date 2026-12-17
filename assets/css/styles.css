@@ -1640,6 +1640,17 @@ h1, h2, h3, h4, p, figure, blockquote {
   font-variant-numeric: tabular-nums;
 }
 
+.hours-note {
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--crimson);
+}
+
+.hours-note--light {
+  color: var(--brass-light);
+}
+
 .map-frame {
   position: relative;
   min-height: 400px;

@@ -60,37 +60,37 @@
       const minute = parseInt(map.minute, 10);
       const mins = hour * 60 + minute;
 
-      const openMins = 10 * 60; // 10:00am
+      const openMins = 9 * 60; // 9:00am
 
       if (day === "Sun") {
-        return { open: false, text: "Closed Today · Opens Mon 10:00am" };
+        return { open: false, text: "Shop Closed · Food Truck at Brewtown Market" };
       }
 
       if (day === "Sat") {
-        const closeSat = 17 * 60; // 5:00pm
+        const closeSat = 19 * 60; // 7:00pm
         if (mins >= openMins && mins < closeSat) {
-          return { open: true, text: "Open Now · Until 5:00pm" };
+          return { open: true, text: "Open Now · Until 7:00pm" };
         }
         if (mins < openMins) {
-          return { open: false, text: "Opens Today at 10:00am" };
+          return { open: false, text: "Opens Today at 9:00am" };
         }
-        return { open: false, text: "Closed · Opens Mon 10:00am" };
+        return { open: false, text: "Closed · Opens Mon 9:00am" };
       }
 
       // Mon - Fri
-      const closeWeekday = 19 * 60; // 7:00pm
+      const closeWeekday = 21 * 60; // 9:00pm
       if (mins >= openMins && mins < closeWeekday) {
-        return { open: true, text: "Open Now · Until 7:00pm" };
+        return { open: true, text: "Open Now · Until 9:00pm" };
       }
       if (mins < openMins) {
-        return { open: false, text: "Opens Today at 10:00am" };
+        return { open: false, text: "Opens Today at 9:00am" };
       }
       if (day === "Fri") {
-        return { open: false, text: "Closed · Opens Sat 10:00am" };
+        return { open: false, text: "Closed · Opens Sat 9:00am" };
       }
-      return { open: false, text: "Closed · Opens Tomorrow 10:00am" };
+      return { open: false, text: "Closed · Opens Tomorrow 9:00am" };
     } catch {
-      return { open: true, text: "Mon–Fri 10am–7pm · Sat 10am–5pm" };
+      return { open: true, text: "Mon–Fri 9am–9pm · Sat 9am–7pm" };
     }
   }
 

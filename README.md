@@ -16,5 +16,5 @@ A bespoke, high-craft digital flagship for **Simply Banh Mi** at **292 High Stre
 - **Address:** 292 High Street, Hutt Central, Lower Hutt 5010, New Zealand
 - **Phone:** +64 21 0868 5826
 - **Email:** simplybanhminz@gmail.com
-- **Hours:** Mon–Fri 10:00am – 7:00pm | Sat 10:00am – 5:00pm | Sun Closed
+- **Hours:** Mon–Fri 9:00am – 9:00pm | Sat 9:00am – 7:00pm | Sun Closed (Sunday Food Truck at Brewtown Market)
 - **Delivery:** [Order on Delivereasy](https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery)

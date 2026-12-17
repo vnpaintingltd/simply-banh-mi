@@ -19,10 +19,11 @@ window.SIMPLY_BANH_MI_DATA = {
     facebookUrl: "https://facebook.com/simplybanhminz",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=292+High+Street,+Lower+Hutt+5010,+New+Zealand",
     hours: [
-      { days: "Monday – Friday", time: "10:00am – 7:00pm" },
-      { days: "Saturday", time: "10:00am – 5:00pm" },
+      { days: "Monday – Friday", time: "9:00am – 9:00pm" },
+      { days: "Saturday", time: "9:00am – 7:00pm" },
       { days: "Sunday", time: "Closed" }
-    ]
+    ],
+    sundayNote: "Sunday Food Truck at Brewtown Market"
   },
 
   deliveryPartners: [
