@@ -1,6 +1,7 @@
 /**
  * Simply Banh Mi — Interactive UI Controller
  * Handles live NZ open/closed status, scroll header, mobile drawer,
+ * live CMS sync (/api/menu), multi-image galleries, multi-extras,
  * homepage menu tabs, full menu filters/pricing toggle, and Takeaway Order List drawer.
  */
 
@@ -11,6 +12,7 @@
   const STORAGE_KEY = "sbm_takeaway_list_v1";
   let pricingMode = "instore"; // 'instore' | 'delivery'
   let activeCategory = "all";
+  let homeActiveTab = "banh-mi";
   let vegOnly = false;
   let orderList = loadOrderList();
 
@@ -34,6 +36,32 @@
 
   function formatPrice(val) {
     return `$${Number(val).toFixed(2)}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getItemImages(item) {
+    if (Array.isArray(item.images) && item.images.length) {
+      return item.images.filter(Boolean);
+    }
+    return item.image ? [item.image] : [];
+  }
+
+  function getItemAddons(item) {
+    if (Array.isArray(item.addons) && item.addons.length) {
+      return item.addons.filter((a) => a && a.label);
+    }
+    if (item.addon && item.addon.label) {
+      return [item.addon];
+    }
+    return [];
   }
 
   /* ------------------------------------------------------------------------
@@ -215,71 +243,89 @@
   function buildDishCardHTML(item, options = { interactive: false, mode: "instore" }) {
     const isDelivery = options.mode === "delivery";
     const price = isDelivery ? item.deliveryPrice : item.inStorePrice;
-    const isUnavailableDelivery = isDelivery && price === null;
-    const displayInStorePrice =
-      item.sizeOptions && item.sizeOptions.length ? item.sizeOptions[0].price : item.inStorePrice;
+    const isUnavailableDelivery = isDelivery && (price === null || price === undefined);
+    const displayBasePrice =
+      !isUnavailableDelivery && price !== null && price !== undefined
+        ? Number(price)
+        : item.sizeOptions && item.sizeOptions.length
+        ? Number(item.sizeOptions[0].price)
+        : Number(item.inStorePrice || 0);
+
+    const images = getItemImages(item);
+    const hasImage = images.length > 0;
+    const hasGallery = images.length > 1;
 
     const badgeHTML = item.badge
-      ? `<span class="dish-card__badge">${item.badge}</span>`
+      ? `<span class="dish-card__badge">${escapeHtml(item.badge)}</span>`
       : "";
 
     const priceHTML = isUnavailableDelivery
       ? `<span class="dish-card__price dish-card__price--muted" data-card-price>${
           item.inStoreExclusive ? "In-Store Only" : "In-Store"
-        } · ${formatPrice(displayInStorePrice)}</span>`
-      : `<span class="dish-card__price" data-card-price>${formatPrice(displayInStorePrice)}</span>`;
+        } · ${formatPrice(displayBasePrice)}</span>`
+      : `<span class="dish-card__price" data-card-price>${formatPrice(displayBasePrice)}</span>`;
 
     const tagsHTML = (item.tags || [])
       .map((t) => {
-        const cls = t === "Vegetarian" ? "tag-chip tag-chip--veg" : "tag-chip";
-        return `<span class="${cls}">${t}</span>`;
+        const cls = String(t).toLowerCase() === "vegetarian" ? "tag-chip tag-chip--veg" : "tag-chip";
+        return `<span class="${cls}">${escapeHtml(t)}</span>`;
       })
       .join("");
 
+    const addons = getItemAddons(item);
     let controlsHTML = "";
     if (options.interactive) {
-      const sizesHTML = item.sizeOptions
-        ? `<div class="variant-group size-group" role="group" aria-label="Choose ${item.name} size">
-            ${item.sizeOptions
+      const sizesHTML =
+        item.sizeOptions && item.sizeOptions.length
+          ? `<div class="variant-group size-group" role="group" aria-label="Choose ${escapeHtml(item.name)} size">
+              ${item.sizeOptions
+                .map(
+                  (s, idx) =>
+                    `<button type="button" class="variant-btn ${idx === 0 ? "is-active" : ""}" data-size-label="${escapeHtml(s.label)}" data-size-price="${Number(s.price)}">${escapeHtml(s.label)} · ${formatPrice(s.price)}</button>`
+                )
+                .join("")}
+            </div>`
+          : "";
+
+      const variantsHTML =
+        item.variantOptions && item.variantOptions.length
+          ? `<div class="variant-group" role="group" aria-label="Choose ${escapeHtml(item.name)} option">
+              ${item.variantOptions
+                .map(
+                  (v, idx) =>
+                    `<button type="button" class="variant-btn ${idx === 0 ? "is-active" : ""}" data-variant="${escapeHtml(v)}">${escapeHtml(v)}</button>`
+                )
+                .join("")}
+            </div>`
+          : "";
+
+      const addonsHTML = addons.length
+        ? `<div class="addons-list">
+            ${addons
               .map(
-                (s, idx) =>
-                  `<button type="button" class="variant-btn ${idx === 0 ? "is-active" : ""}" data-size-label="${s.label}" data-size-price="${s.price}">${s.label} · ${formatPrice(s.price)}</button>`
+                (ad, idx) =>
+                  `<label class="addon-toggle">
+                    <input type="checkbox" data-addon-id="${escapeHtml(ad.id || `extra-${idx}`)}" data-addon-price="${Number(ad.price || 0)}" data-addon-label="${escapeHtml(ad.label)}">
+                    <span>${escapeHtml(ad.label)} (+${formatPrice(ad.price || 0)})</span>
+                  </label>`
               )
               .join("")}
           </div>`
-        : "";
-
-      const variantsHTML = item.variantOptions
-        ? `<div class="variant-group" role="group" aria-label="Choose ${item.name} option">
-            ${item.variantOptions
-              .map(
-                (v, idx) =>
-                  `<button type="button" class="variant-btn ${idx === 0 ? "is-active" : ""}" data-variant="${v}">${v}</button>`
-              )
-              .join("")}
-          </div>`
-        : "";
-
-      const addonHTML = item.addon
-        ? `<label class="addon-toggle">
-            <input type="checkbox" data-addon-id="${item.addon.id}" data-addon-price="${item.addon.price}" data-addon-label="${item.addon.label}">
-            <span>${item.addon.label} (+${formatPrice(item.addon.price)})</span>
-          </label>`
         : "";
 
       const optionsRow =
-        sizesHTML || variantsHTML || addonHTML
-          ? `<div class="dish-card__options">${sizesHTML}${variantsHTML}${addonHTML}</div>`
+        sizesHTML || variantsHTML || addonsHTML
+          ? `<div class="dish-card__options">${sizesHTML}${variantsHTML}${addonsHTML}</div>`
           : "";
 
       const btnLabel = isUnavailableDelivery
-        ? `Add for Counter Pickup (${formatPrice(displayInStorePrice)})`
+        ? `Add for Counter Pickup (${formatPrice(displayBasePrice)})`
         : "Add to Takeaway List";
 
       controlsHTML = `
         <div class="dish-card__controls">
           ${optionsRow}
-          <button type="button" class="add-to-list-btn" data-add-item="${item.id}">
+          <button type="button" class="add-to-list-btn" data-add-item="${escapeHtml(item.id)}">
             ${btnLabel}
           </button>
         </div>
@@ -287,30 +333,52 @@
     }
 
     const imgPosClass = item.imagePosition ? item.imagePosition : "";
-    const hasImage = Boolean(item.image);
     const cardClass = hasImage ? "dish-card" : "dish-card dish-card--text-only";
-    const mediaHTML = hasImage
-      ? `<div class="dish-card__media">
-          <img src="${item.image}" alt="${item.name} — ${item.categoryLabel} at Simply Banh Mi Lower Hutt" class="${imgPosClass}" loading="lazy" decoding="async">
-          ${badgeHTML}
+
+    const galleryNavHTML = hasGallery
+      ? `<div class="dish-card__gallery-nav" data-gallery-nav>
+          <button type="button" class="gallery-arrow" data-gallery-prev aria-label="Previous photo">&lsaquo;</button>
+          <div class="gallery-dots" role="tablist" aria-label="Select dish photo">
+            ${images
+              .map(
+                (_, idx) =>
+                  `<button type="button" class="gallery-dot ${idx === 0 ? "is-active" : ""}" data-gallery-index="${idx}" aria-label="Photo ${idx + 1} of ${images.length}"></button>`
+              )
+              .join("")}
+          </div>
+          <button type="button" class="gallery-arrow" data-gallery-next aria-label="Next photo">&rsaquo;</button>
         </div>`
       : "";
+
+    const mediaHTML = hasImage
+      ? `<div class="dish-card__media" data-gallery-images="${escapeHtml(JSON.stringify(images))}" data-gallery-current="0">
+          <img src="${escapeHtml(images[0])}" alt="${escapeHtml(item.name)} — ${escapeHtml(item.categoryLabel)} at Simply Banh Mi Lower Hutt" class="${escapeHtml(imgPosClass)}" loading="lazy" decoding="async">
+          ${badgeHTML}
+          ${galleryNavHTML}
+        </div>`
+      : "";
+
     const inlineBadgeHTML =
       !hasImage && item.badge
-        ? `<span class="dish-card__inline-badge">${item.badge}</span>`
+        ? `<span class="dish-card__inline-badge">${escapeHtml(item.badge)}</span>`
         : "";
 
+    const introHTML = item.intro
+      ? `<p class="dish-card__intro">${escapeHtml(item.intro)}</p>`
+      : "";
+
     return `
-      <article class="${cardClass}" data-dish-id="${item.id}" data-category="${item.category}">
+      <article class="${cardClass}" data-dish-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}">
         ${mediaHTML}
         <div class="dish-card__body">
           ${inlineBadgeHTML}
           <div class="dish-card__top">
-            <h3 class="dish-card__title">${item.name}</h3>
+            <h3 class="dish-card__title">${escapeHtml(item.name)}</h3>
             ${priceHTML}
           </div>
-          ${item.subtitle ? `<p class="dish-card__subtitle">${item.subtitle}</p>` : ""}
-          <p class="dish-card__desc">${item.description}</p>
+          ${item.subtitle ? `<p class="dish-card__subtitle">${escapeHtml(item.subtitle)}</p>` : ""}
+          <p class="dish-card__desc">${escapeHtml(item.description)}</p>
+          ${introHTML}
           ${tagsHTML ? `<div class="dish-card__tags">${tagsHTML}</div>` : ""}
           ${controlsHTML}
         </div>
@@ -318,48 +386,174 @@
     `;
   }
 
+  function bindCardGalleries(container) {
+    container.querySelectorAll("[data-gallery-images]").forEach((media) => {
+      let imgs = [];
+      try {
+        imgs = JSON.parse(media.dataset.galleryImages || "[]");
+      } catch {
+        imgs = [];
+      }
+      if (imgs.length < 2) return;
+
+      const imgEl = media.querySelector("img");
+      const dots = media.querySelectorAll("[data-gallery-index]");
+      const prevBtn = media.querySelector("[data-gallery-prev]");
+      const nextBtn = media.querySelector("[data-gallery-next]");
+
+      const setSlide = (idx) => {
+        const targetIdx = ((idx % imgs.length) + imgs.length) % imgs.length;
+        media.dataset.galleryCurrent = String(targetIdx);
+        if (imgEl) imgEl.src = imgs[targetIdx];
+        dots.forEach((d, i) => d.classList.toggle("is-active", i === targetIdx));
+      };
+
+      media._setSlide = setSlide;
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const cur = parseInt(media.dataset.galleryCurrent || "0", 10);
+          setSlide(cur - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const cur = parseInt(media.dataset.galleryCurrent || "0", 10);
+          setSlide(cur + 1);
+        });
+      }
+      dots.forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setSlide(parseInt(dot.dataset.galleryIndex || "0", 10));
+        });
+      });
+    });
+  }
+
   /* ------------------------------------------------------------------------
      5. Homepage Interactive Menu Preview Tabs
      ------------------------------------------------------------------------ */
+  let renderHomeCallback = null;
+
   function initHomePreview() {
     const grid = document.getElementById("home-menu-grid");
-    const tabs = document.querySelectorAll("[data-home-tab]");
-    if (!grid || !tabs.length) return;
+    const tabsContainer = document.querySelector(".tabs-bar[role='tablist']");
+    if (!grid || !tabsContainer) return;
+
+    function rebuildHomeTabsIfNeeded() {
+      const cats = (DATA.categories || []).filter((c) => c.id !== "all");
+      if (!cats.length) return;
+      if (!cats.some((c) => c.id === homeActiveTab)) {
+        homeActiveTab = cats[0].id;
+      }
+      tabsContainer.innerHTML = cats
+        .map(
+          (c) =>
+            `<button type="button" class="tab-btn ${c.id === homeActiveTab ? "is-active" : ""}" role="tab" aria-selected="${c.id === homeActiveTab}" data-home-tab="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+        )
+        .join("");
+
+      tabsContainer.querySelectorAll("[data-home-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          homeActiveTab = btn.dataset.homeTab;
+          tabsContainer.querySelectorAll("[data-home-tab]").forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          renderHomeTab(homeActiveTab);
+        });
+      });
+    }
 
     function renderHomeTab(cat) {
       const filtered = DATA.items.filter((item) => item.category === cat).slice(0, 6);
       grid.innerHTML = filtered
         .map((item) => buildDishCardHTML(item, { interactive: false, mode: "instore" }))
         .join("");
+      bindCardGalleries(grid);
     }
 
-    tabs.forEach((btn) => {
+    renderHomeCallback = () => {
+      rebuildHomeTabsIfNeeded();
+      renderHomeTab(homeActiveTab);
+      const countLink = document.querySelector('a[href="/menu"].btn--outline-dark');
+      if (countLink && countLink.textContent.includes("Items")) {
+        countLink.textContent = `Explore Full Menu (${DATA.items.length} Items)`;
+      }
+    };
+
+    tabsContainer.querySelectorAll("[data-home-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        tabs.forEach((b) => {
+        homeActiveTab = btn.dataset.homeTab;
+        tabsContainer.querySelectorAll("[data-home-tab]").forEach((b) => {
           b.classList.remove("is-active");
           b.setAttribute("aria-selected", "false");
         });
         btn.classList.add("is-active");
         btn.setAttribute("aria-selected", "true");
-        renderHomeTab(btn.dataset.homeTab);
+        renderHomeTab(homeActiveTab);
       });
     });
 
-    renderHomeTab("banh-mi");
+    renderHomeTab(homeActiveTab);
   }
 
   /* ------------------------------------------------------------------------
      6. Full Menu Page Rendering, Filtering & Pricing Switcher
      ------------------------------------------------------------------------ */
+  let renderMenuCallback = null;
+
   function initFullMenuPage() {
     const grid = document.getElementById("full-menu-grid");
     if (!grid) return;
 
     const extrasGrid = document.getElementById("extras-grid");
     const noticeEl = document.getElementById("pricing-notice-text");
-    const catBtns = document.querySelectorAll("[data-filter-category]");
-    const vegBtn = document.querySelector("[data-filter-veg]");
+    const filterBar = document.querySelector(".menu-toolbar__filters");
     const priceBtns = document.querySelectorAll("[data-pricing-mode]");
+
+    function bindFilterButtons() {
+      const catBtns = document.querySelectorAll("[data-filter-category]");
+      const vegBtn = document.querySelector("[data-filter-veg]");
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.filterCategory;
+          catBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          renderMenuGrid();
+        });
+      });
+
+      if (vegBtn) {
+        vegBtn.addEventListener("click", () => {
+          vegOnly = !vegOnly;
+          vegBtn.classList.toggle("is-active", vegOnly);
+          vegBtn.setAttribute("aria-pressed", String(vegOnly));
+          renderMenuGrid();
+        });
+      }
+    }
+
+    function rebuildFilterBarFromData() {
+      if (!filterBar || !Array.isArray(DATA.categories)) return;
+      if (!DATA.categories.some((c) => c.id === activeCategory)) {
+        activeCategory = "all";
+      }
+      filterBar.innerHTML =
+        DATA.categories
+          .map(
+            (c) =>
+              `<button type="button" class="tab-btn ${c.id === activeCategory ? "is-active" : ""}" data-filter-category="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+          )
+          .join("") +
+        `<button type="button" class="veg-toggle-btn ${vegOnly ? "is-active" : ""}" data-filter-veg aria-pressed="${vegOnly}">Vegetarian Only</button>`;
+      bindFilterButtons();
+    }
 
     function renderExtras() {
       if (!extrasGrid) return;
@@ -367,14 +561,16 @@
         .map(
           (ex) => `
         <article class="extra-card">
-          <span class="extra-card__cat">${ex.category}</span>
+          <span class="extra-card__cat">${escapeHtml(ex.category)}</span>
           <div class="extra-card__head">
-            <h3 class="extra-card__name">${ex.name}</h3>
+            <h3 class="extra-card__name">${escapeHtml(ex.name)}</h3>
             <span class="extra-card__price">${
-              ex.deliveryPrice !== null ? formatPrice(ex.deliveryPrice) : ex.priceLabel || "In-Store"
+              ex.deliveryPrice !== null && ex.deliveryPrice !== undefined
+                ? formatPrice(ex.deliveryPrice)
+                : escapeHtml(ex.priceLabel || "In-Store")
             }</span>
           </div>
-          <p class="extra-card__desc">${ex.description}</p>
+          <p class="extra-card__desc">${escapeHtml(ex.description)}</p>
         </article>
       `
         )
@@ -403,6 +599,7 @@
         )
         .join("");
 
+      bindCardGalleries(grid);
       bindMenuCardInteractions(grid);
     }
 
@@ -417,23 +614,6 @@
       }
     }
 
-    catBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.filterCategory;
-        catBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        renderMenuGrid();
-      });
-    });
-
-    if (vegBtn) {
-      vegBtn.addEventListener("click", () => {
-        vegOnly = !vegOnly;
-        vegBtn.classList.toggle("is-active", vegOnly);
-        vegBtn.setAttribute("aria-pressed", String(vegOnly));
-        renderMenuGrid();
-      });
-    }
-
     priceBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         pricingMode = btn.dataset.pricingMode;
@@ -446,19 +626,61 @@
       });
     });
 
-    // Check URL hash or ?category= param
     const params = new URLSearchParams(window.location.search);
     const paramCat = params.get("category");
     if (paramCat && DATA.categories.some((c) => c.id === paramCat)) {
       activeCategory = paramCat;
-      catBtns.forEach((b) =>
-        b.classList.toggle("is-active", b.dataset.filterCategory === paramCat)
+    }
+
+    bindFilterButtons();
+    if (paramCat) {
+      document.querySelectorAll("[data-filter-category]").forEach((b) =>
+        b.classList.toggle("is-active", b.dataset.filterCategory === activeCategory)
       );
     }
+
+    renderMenuCallback = () => {
+      rebuildFilterBarFromData();
+      renderMenuGrid();
+      renderExtras();
+    };
 
     updateNotice();
     renderMenuGrid();
     renderExtras();
+  }
+
+  function updateCardDisplayedPrice(card, item) {
+    const activeSize = card.querySelector(".variant-btn[data-size-label].is-active");
+    const isDeliveryUnavailable =
+      pricingMode === "delivery" && (item.deliveryPrice === null || item.deliveryPrice === undefined);
+
+    let basePrice =
+      pricingMode === "delivery" && !isDeliveryUnavailable
+        ? Number(item.deliveryPrice)
+        : activeSize
+        ? Number(activeSize.dataset.sizePrice)
+        : Number(item.inStorePrice || 0);
+
+    let extrasSum = 0;
+    card.querySelectorAll("[data-addon-id]:checked").forEach((box) => {
+      extrasSum += Number(box.dataset.addonPrice || 0);
+    });
+
+    const total = basePrice + extrasSum;
+    const priceEl = card.querySelector("[data-card-price]");
+    if (priceEl) {
+      if (isDeliveryUnavailable) {
+        priceEl.textContent = `${item.inStoreExclusive ? "In-Store Only" : "In-Store"} · ${formatPrice(total)}`;
+      } else {
+        priceEl.textContent = formatPrice(total);
+      }
+    }
+
+    const addBtn = card.querySelector("[data-add-item]");
+    if (addBtn && isDeliveryUnavailable && !addBtn.classList.contains("is-added")) {
+      addBtn.textContent = `Add for Counter Pickup (${formatPrice(total)})`;
+    }
   }
 
   function bindMenuCardInteractions(container) {
@@ -469,29 +691,21 @@
           btns.forEach((b) => b.classList.remove("is-active"));
           btn.classList.add("is-active");
 
+          const card = btn.closest(".dish-card");
+          const item = DATA.items.find((i) => i.id === card.dataset.dishId);
+          if (!item) return;
+
           if (btn.dataset.sizePrice) {
-            const card = btn.closest(".dish-card");
-            const item = DATA.items.find((i) => i.id === card.dataset.dishId);
-            const newPrice = Number(btn.dataset.sizePrice);
-            const priceEl = card.querySelector("[data-card-price]");
-            if (priceEl) {
-              if (pricingMode === "delivery" && item && item.deliveryPrice === null) {
-                priceEl.textContent = `${
-                  item.inStoreExclusive ? "In-Store Only" : "In-Store"
-                } · ${formatPrice(newPrice)}`;
-              } else {
-                priceEl.textContent = formatPrice(newPrice);
-              }
-            }
-            const addBtn = card.querySelector("[data-add-item]");
-            if (
-              addBtn &&
-              pricingMode === "delivery" &&
-              item &&
-              item.deliveryPrice === null &&
-              !addBtn.classList.contains("is-added")
-            ) {
-              addBtn.textContent = `Add for Counter Pickup (${formatPrice(newPrice)})`;
+            updateCardDisplayedPrice(card, item);
+          }
+
+          // Smart gallery switch when variant matches Chicken/Pork and dish has 2+ images
+          if (btn.dataset.variant) {
+            const media = card.querySelector("[data-gallery-images]");
+            if (media && typeof media._setSlide === "function") {
+              const v = btn.dataset.variant.toLowerCase();
+              if (v.includes("chicken")) media._setSlide(0);
+              else if (v.includes("pork")) media._setSlide(1);
             }
           }
         });
@@ -501,19 +715,9 @@
     container.querySelectorAll("[data-addon-id]").forEach((checkbox) => {
       checkbox.addEventListener("change", () => {
         const card = checkbox.closest(".dish-card");
-        const dishId = card.dataset.dishId;
-        const item = DATA.items.find((i) => i.id === dishId);
+        const item = DATA.items.find((i) => i.id === card.dataset.dishId);
         if (!item) return;
-
-        const basePrice =
-          pricingMode === "delivery" && item.deliveryPrice !== null
-            ? item.deliveryPrice
-            : item.inStorePrice;
-        const extra = checkbox.checked ? Number(checkbox.dataset.addonPrice) : 0;
-        const priceEl = card.querySelector("[data-card-price]");
-        if (priceEl) {
-          priceEl.textContent = formatPrice(basePrice + extra);
-        }
+        updateCardDisplayedPrice(card, item);
       });
     });
 
@@ -525,19 +729,22 @@
 
         const activeSize = card.querySelector(".variant-btn[data-size-label].is-active");
         const sizeLabel = activeSize ? activeSize.dataset.sizeLabel : null;
-        const sizePrice = activeSize ? Number(activeSize.dataset.sizePrice) : item.inStorePrice;
+        const sizePrice = activeSize ? Number(activeSize.dataset.sizePrice) : Number(item.inStorePrice || 0);
 
         const activeVar = card.querySelector(".variant-btn[data-variant].is-active");
         const flavourLabel = activeVar ? activeVar.dataset.variant : null;
         const variant = [sizeLabel, flavourLabel].filter(Boolean).join(" · ") || null;
 
-        const addonBox = card.querySelector("[data-addon-id]");
-        const hasAddon = addonBox && addonBox.checked;
-        const addonLabel = hasAddon ? addonBox.dataset.addonLabel : null;
-        const addonPrice = hasAddon ? Number(addonBox.dataset.addonPrice) : 0;
+        const checkedAddons = [];
+        let addonsSum = 0;
+        card.querySelectorAll("[data-addon-id]:checked").forEach((box) => {
+          checkedAddons.push(box.dataset.addonLabel);
+          addonsSum += Number(box.dataset.addonPrice || 0);
+        });
 
-        const unitPrice = sizePrice + addonPrice;
-        const key = `${item.id}::${variant || ""}::${hasAddon ? "addon" : ""}`;
+        const addonLabel = checkedAddons.length ? checkedAddons.join(", ") : null;
+        const unitPrice = sizePrice + addonsSum;
+        const key = `${item.id}::${variant || ""}::${addonLabel || ""}`;
 
         const existing = orderList.find((o) => o.key === key);
         if (existing) {
@@ -611,19 +818,19 @@
     bodyEl.innerHTML = orderList
       .map((entry) => {
         const metaParts = [];
-        if (entry.variant) metaParts.push(entry.variant);
-        if (entry.addonLabel) metaParts.push(entry.addonLabel);
+        if (entry.variant) metaParts.push(escapeHtml(entry.variant));
+        if (entry.addonLabel) metaParts.push(escapeHtml(entry.addonLabel));
         const metaText = metaParts.join(" · ");
 
         return `
         <div class="order-row">
           <div>
-            <div class="order-row__name">${entry.name}</div>
+            <div class="order-row__name">${escapeHtml(entry.name)}</div>
             ${metaText ? `<div class="order-row__meta">${metaText}</div>` : ""}
             <div class="order-row__qty">
-              <button type="button" class="qty-btn" aria-label="Decrease quantity" data-qty-delta="-1" data-order-key="${entry.key}">−</button>
+              <button type="button" class="qty-btn" aria-label="Decrease quantity" data-qty-delta="-1" data-order-key="${escapeHtml(entry.key)}">−</button>
               <span style="min-width: 18px; text-align: center; font-size: 0.85rem; font-weight: 600;">${entry.qty}</span>
-              <button type="button" class="qty-btn" aria-label="Increase quantity" data-qty-delta="1" data-order-key="${entry.key}">+</button>
+              <button type="button" class="qty-btn" aria-label="Increase quantity" data-qty-delta="1" data-order-key="${escapeHtml(entry.key)}">+</button>
             </div>
           </div>
           <div class="order-row__price">${formatPrice(entry.unitPrice * entry.qty)}</div>
@@ -706,6 +913,37 @@
   }
 
   /* ------------------------------------------------------------------------
+     8. Live Cloud CMS Sync (/api/menu)
+     ------------------------------------------------------------------------ */
+  async function syncMenuFromCloud() {
+    if (!document.getElementById("home-menu-grid") && !document.getElementById("full-menu-grid")) {
+      return;
+    }
+    try {
+      const res = await fetch("/api/menu", { cache: "no-store" });
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (!payload || !payload.data) return;
+
+      const cloud = payload.data;
+      if (Array.isArray(cloud.categories) && cloud.categories.length) {
+        DATA.categories = cloud.categories;
+      }
+      if (Array.isArray(cloud.items)) {
+        DATA.items = cloud.items;
+      }
+      if (Array.isArray(cloud.extras)) {
+        DATA.extras = cloud.extras;
+      }
+
+      if (typeof renderHomeCallback === "function") renderHomeCallback();
+      if (typeof renderMenuCallback === "function") renderMenuCallback();
+    } catch {
+      // Fallback seamlessly to static menu-data.js
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
@@ -716,5 +954,6 @@
     initHomePreview();
     initFullMenuPage();
     initOrderDrawer();
+    syncMenuFromCloud();
   });
 })();

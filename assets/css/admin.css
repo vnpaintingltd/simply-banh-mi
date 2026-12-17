@@ -1,0 +1,657 @@
+/* ==========================================================================
+   Simply Banh Mi — Admin CMS & Interactive Photo Studio Styles
+   ========================================================================== */
+
+.admin-body {
+  background: var(--bg-ivory);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* Login Screen */
+.admin-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(142, 27, 50, 0.25), transparent 50%),
+    radial-gradient(circle at 18% 82%, rgba(198, 155, 83, 0.16), transparent 50%),
+    var(--bg-espresso);
+}
+
+.admin-login__card {
+  width: min(100%, 440px);
+  background: var(--bg-paper);
+  border: 1px solid var(--brass-hairline);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2rem;
+  box-shadow: 0 28px 60px rgba(10, 6, 4, 0.45);
+  display: grid;
+  gap: 1.2rem;
+}
+
+.admin-login__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.admin-login__desc {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.admin-login__footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-warm);
+}
+
+.admin-login__footer a:hover {
+  color: var(--crimson);
+}
+
+.admin-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-error {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(142, 27, 50, 0.1);
+  border-left: 3px solid var(--crimson);
+  color: var(--crimson);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Form Fields */
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="number"],
+.field input[type="search"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(31, 23, 20, 0.2);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(142, 27, 50, 0.12);
+}
+
+.field--checks {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  padding-top: 0.8rem;
+}
+
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+.check-label input {
+  accent-color: var(--crimson);
+  width: 16px;
+  height: 16px;
+}
+
+/* Top Bar */
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: var(--bg-espresso);
+  color: var(--ink-light);
+  border-bottom: 1px solid var(--brass-hairline);
+  padding-block: 0.85rem;
+}
+
+.admin-topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+}
+
+.admin-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin-topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sync-badge {
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: rgba(108, 208, 142, 0.16);
+  border: 1px solid rgba(108, 208, 142, 0.45);
+  color: #9EE6B7;
+}
+
+.sync-badge.is-dirty {
+  background: rgba(198, 155, 83, 0.18);
+  border-color: var(--brass);
+  color: var(--brass-light);
+}
+
+/* Workspace */
+.admin-main {
+  padding-block: 2rem 4rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.admin-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-toolbar {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  margin-bottom: 1.25rem;
+}
+
+.admin-search {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(31, 23, 20, 0.2);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.admin-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.admin-dishes-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.admin-dish-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  box-shadow: var(--shadow-card);
+}
+
+.admin-dish-row__thumb {
+  width: 96px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-linen);
+  border: 1px solid var(--border-warm);
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.admin-dish-row__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-dish-row__info {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.admin-dish-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+}
+
+.admin-dish-row__title strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.admin-dish-row__price {
+  font-weight: 700;
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-dish-row__meta {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-dish-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.admin-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-muted {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.admin-stack {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.admin-stack-card {
+  padding: 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  display: grid;
+  gap: 0.85rem;
+}
+
+/* Editor Modal */
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: none;
+  place-items: center;
+  padding: 1rem;
+}
+
+.admin-modal.is-open {
+  display: grid;
+}
+
+.admin-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 8, 6, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.admin-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1080px);
+  max-height: 92vh;
+  background: var(--bg-paper);
+  border: 1px solid var(--brass-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 32px 70px rgba(10, 6, 4, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-modal__header {
+  padding: 1.15rem 1.5rem;
+  border-bottom: 1px solid var(--border-warm);
+  background: var(--bg-ivory);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-modal__body {
+  padding: 1.35rem 1.5rem;
+  overflow-y: auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.admin-modal__footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-warm);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.editor-col {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.editor-section-title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--crimson);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-warm);
+  margin-top: 0.25rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+/* Subbuilders (Sizes, Variants, Extras) */
+.subbuilder {
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-warm);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.subbuilder__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.subbuilder__rows {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.subbuilder__row {
+  display: grid;
+  grid-template-columns: 1fr 110px auto;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.subbuilder__row--single {
+  grid-template-columns: 1fr auto;
+}
+
+.icon-del-btn {
+  padding: 0.48rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(142, 27, 50, 0.25);
+  background: #FFF;
+  color: var(--crimson);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.icon-del-btn:hover {
+  background: var(--crimson);
+  color: #FFF;
+}
+
+/* Dish Images Bar & Canvas Photo Studio */
+.dish-images-bar {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dish-images-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.6rem;
+}
+
+.img-tile {
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #FFF;
+  display: grid;
+}
+
+.img-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.img-tile__btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border-warm);
+}
+
+.img-tile__btns button {
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.img-tile__btns button:hover {
+  background: var(--bg-linen);
+  color: var(--crimson);
+}
+
+.dish-images-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.upload-label {
+  cursor: pointer;
+}
+
+.photo-studio {
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-ivory);
+  border: 1px solid var(--brass-hairline);
+  display: grid;
+  gap: 0.8rem;
+}
+
+.photo-studio__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.photo-studio__canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-espresso);
+  border: 1px solid var(--border-warm);
+}
+
+#photo-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+#photo-canvas:active {
+  cursor: grabbing;
+}
+
+.photo-studio__empty {
+  position: absolute;
+  inset: 0;
+  padding: 1.5rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-light-muted);
+  pointer-events: none;
+}
+
+.photo-studio__controls {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: 82px 1fr 44px;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.slider-row input[type="range"] {
+  accent-color: var(--crimson);
+}
+
+.slider-row span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.studio-btn-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.studio-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--herb);
+  text-align: center;
+  min-height: 1.1em;
+}
+
+/* Toast */
+.admin-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 500;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-espresso);
+  color: var(--ink-light);
+  border: 1px solid var(--brass);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .editor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-dish-row {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .admin-dish-row__thumb {
+    width: 76px;
+    height: 57px;
+  }
+  .admin-dish-row__actions {
+    grid-column: 1 / -1;
+  }
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .subbuilder__row {
+    grid-template-columns: 1fr 90px auto;
+  }
+}

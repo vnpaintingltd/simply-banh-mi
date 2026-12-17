@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản trị Thực đơn (Admin) | Simply Banh Mi</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=13">
+  <link rel="stylesheet" href="/assets/css/admin.css?v=13">
+</head>
+<body class="admin-body">
+  <!-- Login Screen -->
+  <section id="admin-login-view" class="admin-login" aria-label="Đăng nhập Quản trị">
+    <div class="admin-login__card">
+      <div class="admin-login__brand">
+        <svg class="brand-mark__crest" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" stroke="#C69B53" stroke-opacity="0.6" stroke-width="1.4"/>
+          <path d="M32 13C27 20 27 29 32 36C37 29 37 20 32 13Z" stroke="#C69B53" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M32 36C24 31 17 31 13 36C18 41 25 42 32 36Z" stroke="#C69B53" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M32 36C40 31 47 31 51 36C46 41 39 42 32 36Z" stroke="#C69B53" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M22 47H42" stroke="#C69B53" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="32" cy="47" r="2.2" fill="#8E1B32" stroke="#C69B53" stroke-width="1.2"/>
+        </svg>
+        <div>
+          <span class="eyebrow">Simply Banh Mi · Lower Hutt</span>
+          <h1 class="section-title" style="font-size: 2rem; margin-top: 0.2rem;">Quản trị Thực đơn</h1>
+        </div>
+      </div>
+
+      <p class="admin-login__desc">
+        Đăng nhập bằng tài khoản quản trị để thêm món mới, sửa giá, viết giới thiệu món ăn, cấu hình Extra các loại và chỉnh sửa hình ảnh trực tiếp lên website.
+      </p>
+
+      <form id="admin-login-form" class="admin-form">
+        <div class="field">
+          <label for="login-username">Tên đăng nhập</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="admin" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Mật khẩu</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu quản trị" required>
+        </div>
+        <p id="login-error" class="admin-error" role="alert" hidden></p>
+        <button type="submit" id="login-submit-btn" class="btn btn--primary" style="width: 100%;">Đăng nhập vào trang Admin</button>
+      </form>
+
+      <div class="admin-login__footer">
+        <a href="/menu">&larr; Quay lại trang Thực đơn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Workspace -->
+  <div id="admin-app-view" class="admin-app" hidden>
+    <header class="admin-topbar">
+      <div class="container admin-topbar__inner">
+        <div class="admin-topbar__left">
+          <a href="/" class="brand-mark" target="_blank" rel="noopener noreferrer">
+            <svg class="brand-mark__crest" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" stroke="#C69B53" stroke-opacity="0.5" stroke-width="1.4"/>
+              <path d="M32 13C27 20 27 29 32 36C37 29 37 20 32 13Z" stroke="#C69B53" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M32 36C24 31 17 31 13 36C18 41 25 42 32 36Z" stroke="#C69B53" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M32 36C40 31 47 31 51 36C46 41 39 42 32 36Z" stroke="#C69B53" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M22 47H42" stroke="#C69B53" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="32" cy="47" r="2.2" fill="#8E1B32" stroke="#C69B53" stroke-width="1.2"/>
+            </svg>
+            <span class="brand-mark__text">
+              <span class="brand-mark__name">Simply Banh Mi</span>
+              <span class="brand-mark__sub">Admin CMS</span>
+            </span>
+          </a>
+          <span id="sync-status-badge" class="sync-badge">Đang tải...</span>
+        </div>
+
+        <div class="admin-topbar__actions">
+          <button type="button" id="add-new-dish-btn" class="btn btn--brass btn--sm">+ Thêm món mới</button>
+          <button type="button" id="publish-btn" class="btn btn--primary btn--sm">Lưu &amp; Xuất bản Live</button>
+          <a href="/menu" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--sm">Xem Website</a>
+          <button type="button" id="logout-btn" class="btn btn--outline-light btn--sm">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <div class="admin-tabs-row">
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" data-admin-tab="items">Món ăn (<span id="count-items">0</span>)</button>
+          <button type="button" class="tab-btn" data-admin-tab="extras">Extras / Đồ uống chung (<span id="count-extras">0</span>)</button>
+          <button type="button" class="tab-btn" data-admin-tab="categories">Danh mục (<span id="count-categories">0</span>)</button>
+        </div>
+
+        <div class="admin-utility-actions">
+          <button type="button" id="reset-default-btn" class="btn btn--outline-dark btn--sm">Khôi phục menu gốc</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Dishes -->
+      <section id="tab-panel-items" class="admin-panel">
+        <div class="admin-toolbar">
+          <input type="search" id="admin-search" class="admin-search" placeholder="Tìm món theo tên, mô tả hoặc ghi chú...">
+          <div id="admin-cat-pills" class="admin-cat-pills"></div>
+        </div>
+        <div id="admin-dishes-list" class="admin-dishes-list"></div>
+      </section>
+
+      <!-- Tab 2: Global Extras / Counter Sides -->
+      <section id="tab-panel-extras" class="admin-panel" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <h2 class="card-title">Mục Extras, Đồ uống &amp; Món ăn kèm chung</h2>
+            <p class="admin-muted">Hiển thị tại phần Grilled Sides &amp; Cold Drinks cuối trang Thực đơn.</p>
+          </div>
+          <button type="button" id="add-global-extra-btn" class="btn btn--primary btn--sm">+ Thêm mục Extra</button>
+        </div>
+        <div id="admin-extras-list" class="admin-stack"></div>
+      </section>
+
+      <!-- Tab 3: Categories -->
+      <section id="tab-panel-categories" class="admin-panel" hidden>
+        <div class="admin-panel-head">
+          <div>
+            <h2 class="card-title">Quản lý Danh mục thực đơn</h2>
+            <p class="admin-muted">Thêm mới, đổi tên hoặc sắp xếp các tab danh mục hiển thị cho khách.</p>
+          </div>
+          <button type="button" id="add-category-btn" class="btn btn--primary btn--sm">+ Thêm danh mục</button>
+        </div>
+        <div id="admin-categories-list" class="admin-stack"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Rich Dish Editor Modal (Includes Intro, Pricing, Sizes, Variants, Multiple Extras & Interactive Canvas Photo Editor) -->
+  <div id="dish-editor-modal" class="admin-modal" aria-hidden="true">
+    <div class="admin-modal__backdrop" data-modal-close></div>
+    <div class="admin-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+      <div class="admin-modal__header">
+        <div>
+          <span class="eyebrow eyebrow--crimson">Chi tiết món ăn</span>
+          <h2 id="editor-modal-title" class="section-title" style="font-size: 1.75rem;">Chỉnh sửa món ăn</h2>
+        </div>
+        <button type="button" class="drawer__close" data-modal-close aria-label="Đóng">&times;</button>
+      </div>
+
+      <form id="dish-editor-form" class="admin-modal__body">
+        <input type="hidden" id="edit-index">
+
+        <div class="editor-grid">
+          <!-- Left Column: Info, Intro, Pricing, Sizes, Variants, Extras -->
+          <div class="editor-col">
+            <h3 class="editor-section-title">1. Thông tin &amp; Giới thiệu món ăn</h3>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="f-name">Tên món *</label>
+                <input id="f-name" type="text" required placeholder="VD: Banh Mi Xiu Mai">
+              </div>
+              <div class="field">
+                <label for="f-subtitle">Tên phụ / Tiếng Việt</label>
+                <input id="f-subtitle" type="text" placeholder="VD: Bánh Mì Xíu Mại">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="f-category">Danh mục *</label>
+                <select id="f-category"></select>
+              </div>
+              <div class="field">
+                <label for="f-badge">Nhãn nổi bật (Badge)</label>
+                <input id="f-badge" type="text" placeholder="VD: Signature, New, Popular">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-description">Mô tả món ăn (hiển thị chính)</label>
+              <textarea id="f-description" rows="3" placeholder="Thành phần nguyên liệu, hương vị..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="f-intro">Giới thiệu món ăn / Ghi chú bếp trưởng (tuỳ chọn)</label>
+              <textarea id="f-intro" rows="2" placeholder="VD: Nấu theo công thức gia truyền của Virginia, ngon hơn khi dùng nóng..."></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="f-tags">Thẻ (cách nhau bằng dấu phẩy)</label>
+                <input id="f-tags" type="text" placeholder="VD: Vegetarian, Daily Baked Baguette">
+              </div>
+              <div class="field field--checks">
+                <label class="check-label"><input type="checkbox" id="f-veg"> Món chay (Vegetarian)</label>
+                <label class="check-label"><input type="checkbox" id="f-instore-only"> Chỉ bán tại tiệm (In-Store Only)</label>
+              </div>
+            </div>
+
+            <h3 class="editor-section-title">2. Giá bán &amp; Kích cỡ</h3>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="f-price-instore">Giá tại tiệm ($) *</label>
+                <input id="f-price-instore" type="number" step="0.10" min="0" required placeholder="15.00">
+              </div>
+              <div class="field">
+                <label for="f-price-delivery">Giá Delivereasy ($, để trống nếu chỉ bán tại tiệm)</label>
+                <input id="f-price-delivery" type="number" step="0.10" min="0" placeholder="19.50">
+              </div>
+            </div>
+
+            <div class="subbuilder">
+              <div class="subbuilder__head">
+                <span>Các kích cỡ / phần (VD: 5 pcs $7, 10 pcs $14)</span>
+                <button type="button" id="add-size-btn" class="btn btn--outline-dark btn--sm">+ Thêm kích cỡ</button>
+              </div>
+              <div id="sizes-builder" class="subbuilder__rows"></div>
+            </div>
+
+            <h3 class="editor-section-title">3. Tuỳ chọn vị / loại &amp; Lựa chọn Extra các loại</h3>
+            <div class="subbuilder">
+              <div class="subbuilder__head">
+                <span>Tuỳ chọn vị / loại (VD: Chicken, Pork, Tofu, Iced, Hot)</span>
+                <button type="button" id="add-variant-btn" class="btn btn--outline-dark btn--sm">+ Thêm tuỳ chọn</button>
+              </div>
+              <div id="variants-builder" class="subbuilder__rows"></div>
+            </div>
+
+            <div class="subbuilder">
+              <div class="subbuilder__head">
+                <span>Lựa chọn Extra thêm cho món này (VD: Extra Egg +$2, Cheese +$3...)</span>
+                <button type="button" id="add-addon-btn" class="btn btn--outline-dark btn--sm">+ Thêm Extra</button>
+              </div>
+              <div id="addons-builder" class="subbuilder__rows"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Multi-Image Manager & Interactive Canvas Photo Studio -->
+          <div class="editor-col editor-col--media">
+            <h3 class="editor-section-title">4. Hình ảnh &amp; Trình chỉnh sửa ảnh cá nhân</h3>
+
+            <div class="dish-images-bar">
+              <div id="dish-images-gallery" class="dish-images-gallery"></div>
+              <div class="dish-images-actions">
+                <label class="btn btn--brass btn--sm upload-label">
+                  + Chọn ảnh từ máy
+                  <input type="file" id="photo-file-input" accept="image/jpeg,image/png,image/webp" hidden>
+                </label>
+                <button type="button" id="add-image-url-btn" class="btn btn--outline-dark btn--sm">+ Dán link ảnh</button>
+              </div>
+            </div>
+
+            <div class="photo-studio">
+              <div class="photo-studio__head">
+                <span>Studio chỉnh ảnh 4:3 (Kéo trực tiếp để căn khung)</span>
+                <button type="button" id="studio-reset-btn" class="btn btn--sm" style="background: transparent; color: var(--crimson); padding: 0.25rem 0.5rem;">Đặt lại</button>
+              </div>
+
+              <div class="photo-studio__canvas-wrap">
+                <canvas id="photo-canvas" width="800" height="600"></canvas>
+                <div id="photo-canvas-empty" class="photo-studio__empty">
+                  Chọn <strong>"+ Chọn ảnh từ máy"</strong> hoặc bấm <strong>"Chỉnh sửa"</strong> trên một ảnh ở trên để cắt khung, xoay và chỉnh màu.
+                </div>
+              </div>
+
+              <div id="photo-studio-controls" class="photo-studio__controls" hidden>
+                <div class="slider-row">
+                  <label for="st-zoom">Thu phóng</label>
+                  <input id="st-zoom" type="range" min="1" max="3" step="0.02" value="1">
+                  <span id="st-zoom-val">100%</span>
+                </div>
+                <div class="slider-row">
+                  <label for="st-brightness">Độ sáng</label>
+                  <input id="st-brightness" type="range" min="60" max="140" step="1" value="100">
+                  <span id="st-brightness-val">100%</span>
+                </div>
+                <div class="slider-row">
+                  <label for="st-contrast">Tương phản</label>
+                  <input id="st-contrast" type="range" min="60" max="140" step="1" value="100">
+                  <span id="st-contrast-val">100%</span>
+                </div>
+                <div class="slider-row">
+                  <label for="st-saturate">Độ rực màu</label>
+                  <input id="st-saturate" type="range" min="60" max="150" step="1" value="100">
+                  <span id="st-saturate-val">100%</span>
+                </div>
+                <div class="slider-row">
+                  <label for="st-warmth">Độ ấm</label>
+                  <input id="st-warmth" type="range" min="-25" max="35" step="1" value="0">
+                  <span id="st-warmth-val">0</span>
+                </div>
+
+                <div class="studio-btn-row">
+                  <button type="button" id="st-rot-left" class="btn btn--outline-dark btn--sm">Xoay -90&deg;</button>
+                  <button type="button" id="st-rot-right" class="btn btn--outline-dark btn--sm">Xoay +90&deg;</button>
+                  <button type="button" id="st-flip" class="btn btn--outline-dark btn--sm">Lật ngang</button>
+                </div>
+
+                <button type="button" id="st-apply-upload" class="btn btn--primary" style="width: 100%; margin-top: 0.35rem;">
+                  Lưu ảnh đã chỉnh sửa &amp; Gắn vào món
+                </button>
+                <p id="studio-status" class="studio-status" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-modal__footer">
+          <button type="button" class="btn btn--outline-dark" data-modal-close>Hủy</button>
+          <button type="submit" class="btn btn--primary">Áp dụng thay đổi cho món này</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="admin-toast" class="admin-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/assets/js/menu-data.js?v=13" defer></script>
+  <script src="/assets/js/admin.js?v=13" defer></script>
+</body>
+</html>
