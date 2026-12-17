@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=3">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -63,7 +63,32 @@
           <span>List</span>
           <span class="list-pill-btn__count" data-order-count>0</span>
         </button>
-        <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" class="btn btn--brass btn--sm">Order Online</a>
+        <div class="order-dropdown" data-order-dropdown>
+          <button type="button" class="btn btn--brass btn--sm order-dropdown__trigger" data-order-dropdown-trigger aria-expanded="false" aria-haspopup="true">
+            <span>Order Online</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="order-dropdown__menu" role="menu" aria-label="Delivery Platforms">
+            <span class="order-dropdown__label">Delivery &amp; Pickup</span>
+            <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" class="order-dropdown__item" role="menuitem">
+              <span class="order-dropdown__brand"><span class="partner-dot partner-dot--delivereasy" aria-hidden="true"></span>Delivereasy</span>
+              <span class="order-dropdown__sub">NZ Local</span>
+            </a>
+            <a href="https://www.ubereats.com/nz/store/simply-banh-mi/h1Lz2eAgVVCJnpuqmqDrKQ" target="_blank" rel="noopener noreferrer" class="order-dropdown__item" role="menuitem">
+              <span class="order-dropdown__brand"><span class="partner-dot partner-dot--ubereats" aria-hidden="true"></span>Uber Eats</span>
+              <span class="order-dropdown__sub">Order Now</span>
+            </a>
+            <a href="https://www.doordash.com/store/simply-banh-mi-lower-hutt-31536385/" target="_blank" rel="noopener noreferrer" class="order-dropdown__item" role="menuitem">
+              <span class="order-dropdown__brand"><span class="partner-dot partner-dot--doordash" aria-hidden="true"></span>DoorDash</span>
+              <span class="order-dropdown__sub">Order Now</span>
+            </a>
+            <div class="order-dropdown__divider"></div>
+            <a href="tel:+642108685826" class="order-dropdown__item" role="menuitem">
+              <span>Call for Pickup</span>
+              <span class="order-dropdown__sub">021 0868 5826</span>
+            </a>
+          </div>
+        </div>
         <button type="button" class="mobile-menu-toggle" data-mobile-open aria-label="Open navigation menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <line x1="3" y1="7" x2="21" y2="7"/>
@@ -108,9 +133,20 @@
 
         <div class="menu-notice">
           <span id="pricing-notice-text">Showing <strong>In-Store Takeaway</strong> prices at 292 High Street, Lower Hutt.</span>
-          <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" style="font-weight: 600; color: var(--crimson);">
-            Order on Delivereasy &rarr;
-          </a>
+          <div class="delivery-strip" style="margin-top: 0;">
+            <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" class="delivery-pill delivery-pill--light">
+              <span class="partner-dot partner-dot--delivereasy" aria-hidden="true"></span>
+              Delivereasy
+            </a>
+            <a href="https://www.ubereats.com/nz/store/simply-banh-mi/h1Lz2eAgVVCJnpuqmqDrKQ" target="_blank" rel="noopener noreferrer" class="delivery-pill delivery-pill--light">
+              <span class="partner-dot partner-dot--ubereats" aria-hidden="true"></span>
+              Uber Eats
+            </a>
+            <a href="https://www.doordash.com/store/simply-banh-mi-lower-hutt-31536385/" target="_blank" rel="noopener noreferrer" class="delivery-pill delivery-pill--light">
+              <span class="partner-dot partner-dot--doordash" aria-hidden="true"></span>
+              DoorDash
+            </a>
+          </div>
         </div>
 
         <div id="full-menu-grid" class="menu-grid">
@@ -126,11 +162,15 @@
       <div class="container">
         <div class="section-head" style="margin-bottom: 1.5rem;">
           <div class="section-head__copy">
-            <span class="eyebrow eyebrow--crimson">Counter &amp; Delivereasy Extras</span>
+            <span class="eyebrow eyebrow--crimson">Counter &amp; Delivery Extras</span>
             <h2 class="section-title">Grilled Sides &amp; Cold Drinks</h2>
-            <p class="lead">Available alongside your main order on Delivereasy or from our drinks chiller in-store.</p>
+            <p class="lead">Available alongside your main order via Delivereasy, Uber Eats, or DoorDash, and from our drinks chiller in-store.</p>
           </div>
-          <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" class="btn btn--outline-dark">Order Extras on Delivereasy</a>
+          <div class="delivery-strip">
+            <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" class="delivery-pill delivery-pill--light">Delivereasy</a>
+            <a href="https://www.ubereats.com/nz/store/simply-banh-mi/h1Lz2eAgVVCJnpuqmqDrKQ" target="_blank" rel="noopener noreferrer" class="delivery-pill delivery-pill--light">Uber Eats</a>
+            <a href="https://www.doordash.com/store/simply-banh-mi-lower-hutt-31536385/" target="_blank" rel="noopener noreferrer" class="delivery-pill delivery-pill--light">DoorDash</a>
+          </div>
         </div>
 
         <div id="extras-grid" class="extras-grid">
@@ -169,7 +209,9 @@
             <li><a href="/">Home</a></li>
             <li><a href="/menu">Full Menu</a></li>
             <li><a href="/vietnamese-food">Vietnamese Culinary Guide</a></li>
-            <li><a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer">Order Online (Delivereasy)</a></li>
+            <li><a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer">Order on Delivereasy</a></li>
+            <li><a href="https://www.ubereats.com/nz/store/simply-banh-mi/h1Lz2eAgVVCJnpuqmqDrKQ" target="_blank" rel="noopener noreferrer">Order on Uber Eats</a></li>
+            <li><a href="https://www.doordash.com/store/simply-banh-mi-lower-hutt-31536385/" target="_blank" rel="noopener noreferrer">Order on DoorDash</a></li>
           </ul>
         </div>
 
@@ -220,7 +262,12 @@
         </nav>
       </div>
       <div class="mobile-drawer__meta">
-        <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" class="btn btn--brass">Order Delivery on Delivereasy</a>
+        <span style="font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass);">Order Online Delivery</span>
+        <div class="drawer-partners">
+          <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" class="drawer-partner-btn drawer-partner-btn--dark">Delivereasy</a>
+          <a href="https://www.ubereats.com/nz/store/simply-banh-mi/h1Lz2eAgVVCJnpuqmqDrKQ" target="_blank" rel="noopener noreferrer" class="drawer-partner-btn drawer-partner-btn--dark">Uber Eats</a>
+          <a href="https://www.doordash.com/store/simply-banh-mi-lower-hutt-31536385/" target="_blank" rel="noopener noreferrer" class="drawer-partner-btn drawer-partner-btn--dark">DoorDash</a>
+        </div>
         <div>
           <strong style="color: var(--ink-light);">292 High Street, Lower Hutt 5010</strong><br>
           Mon–Fri 10am–7pm · Sat 10am–5pm · Sun Closed<br>
@@ -250,7 +297,11 @@
         <div class="drawer__actions">
           <button type="button" id="copy-order-btn" class="btn btn--primary">Copy Order Summary</button>
           <a href="tel:+642108685826" class="btn btn--outline-dark">Call to Order (+64 21 0868 5826)</a>
-          <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" class="btn btn--outline-dark">Order Delivery on Delivereasy</a>
+          <div class="drawer-partners">
+            <a href="https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery" target="_blank" rel="noopener noreferrer" class="drawer-partner-btn drawer-partner-btn--light">Delivereasy</a>
+            <a href="https://www.ubereats.com/nz/store/simply-banh-mi/h1Lz2eAgVVCJnpuqmqDrKQ" target="_blank" rel="noopener noreferrer" class="drawer-partner-btn drawer-partner-btn--light">Uber Eats</a>
+            <a href="https://www.doordash.com/store/simply-banh-mi-lower-hutt-31536385/" target="_blank" rel="noopener noreferrer" class="drawer-partner-btn drawer-partner-btn--light">DoorDash</a>
+          </div>
           <button type="button" id="clear-order-btn" class="btn btn--sm" style="background: transparent; color: var(--ink-muted);" hidden>Clear List</button>
         </div>
         <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
@@ -258,7 +309,7 @@
     </aside>
   </div>
 
-  <script src="/assets/js/menu-data.js?v=2" defer></script>
-  <script src="/assets/js/main.js?v=2" defer></script>
+  <script src="/assets/js/menu-data.js?v=3" defer></script>
+  <script src="/assets/js/main.js?v=3" defer></script>
 </body>
 </html>

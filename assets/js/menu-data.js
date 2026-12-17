@@ -13,6 +13,8 @@ window.SIMPLY_BANH_MI_DATA = {
     phoneHref: "tel:+642108685826",
     email: "simplybanhminz@gmail.com",
     delivereasyUrl: "https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery",
+    ubereatsUrl: "https://www.ubereats.com/nz/store/simply-banh-mi/h1Lz2eAgVVCJnpuqmqDrKQ",
+    doordashUrl: "https://www.doordash.com/store/simply-banh-mi-lower-hutt-31536385/",
     instagramUrl: "https://instagram.com/simply.banh.mi",
     facebookUrl: "https://facebook.com/simplybanhminz",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=292+High+Street,+Lower+Hutt+5010,+New+Zealand",
@@ -22,6 +24,27 @@ window.SIMPLY_BANH_MI_DATA = {
       { days: "Sunday", time: "Closed" }
     ]
   },
+
+  deliveryPartners: [
+    {
+      id: "delivereasy",
+      name: "Delivereasy",
+      note: "Local NZ Delivery",
+      url: "https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery"
+    },
+    {
+      id: "ubereats",
+      name: "Uber Eats",
+      note: "Lower Hutt Delivery",
+      url: "https://www.ubereats.com/nz/store/simply-banh-mi/h1Lz2eAgVVCJnpuqmqDrKQ"
+    },
+    {
+      id: "doordash",
+      name: "DoorDash",
+      note: "Delivery & Pickup",
+      url: "https://www.doordash.com/store/simply-banh-mi-lower-hutt-31536385/"
+    }
+  ],
 
   categories: [
     { id: "all", label: "All Dishes" },

@@ -142,6 +142,47 @@
   }
 
   /* ------------------------------------------------------------------------
+     2.5 Header Order Online Dropdown
+     ------------------------------------------------------------------------ */
+  function initOrderDropdowns() {
+    const dropdowns = document.querySelectorAll("[data-order-dropdown]");
+    if (!dropdowns.length) return;
+
+    const closeAll = () => {
+      dropdowns.forEach((dd) => {
+        dd.classList.remove("is-open");
+        const trigger = dd.querySelector("[data-order-dropdown-trigger]");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    };
+
+    dropdowns.forEach((dd) => {
+      const trigger = dd.querySelector("[data-order-dropdown-trigger]");
+      if (!trigger) return;
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains("is-open");
+        closeAll();
+        if (willOpen) {
+          dd.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-order-dropdown]")) {
+        closeAll();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAll();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      3. IntersectionObserver Scroll Reveals
      ------------------------------------------------------------------------ */
   function initScrollReveals() {
@@ -612,6 +653,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     updateStatusPills();
     initHeaderAndMobileNav();
+    initOrderDropdowns();
     initScrollReveals();
     initHomePreview();
     initFullMenuPage();
