@@ -317,7 +317,7 @@
     if (!grid || !tabs.length) return;
 
     function renderHomeTab(cat) {
-      const filtered = DATA.items.filter((item) => item.category === cat);
+      const filtered = DATA.items.filter((item) => item.category === cat).slice(0, 6);
       grid.innerHTML = filtered
         .map((item) => buildDishCardHTML(item, { interactive: false, mode: "instore" }))
         .join("");
@@ -360,7 +360,9 @@
           <span class="extra-card__cat">${ex.category}</span>
           <div class="extra-card__head">
             <h3 class="extra-card__name">${ex.name}</h3>
-            <span class="extra-card__price">${formatPrice(ex.deliveryPrice)}</span>
+            <span class="extra-card__price">${
+              ex.deliveryPrice !== null ? formatPrice(ex.deliveryPrice) : ex.priceLabel || "In-Store"
+            }</span>
           </div>
           <p class="extra-card__desc">${ex.description}</p>
         </article>

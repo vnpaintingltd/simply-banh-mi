@@ -1371,9 +1371,11 @@ h1, h2, h3, h4, p, figure, blockquote {
 
 .variant-group {
   display: inline-flex;
+  flex-wrap: wrap;
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-sm);
   overflow: hidden;
+  max-width: 100%;
 }
 
 .variant-btn {
