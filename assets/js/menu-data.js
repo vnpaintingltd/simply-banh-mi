@@ -244,7 +244,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Tender and juicy braised pork belly with Viet-style mayo, pickled carrot & radish, fresh coriander, and optional chilli on a freshly baked baguette.",
-      image: null,
+      image: "/assets/images/menu/braised-pork-belly-banh-mi.jpg?v=4",
       badge: "New Special",
       tags: ["Braised Pork Belly"],
       addon: {
