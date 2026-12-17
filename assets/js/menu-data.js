@@ -288,7 +288,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Tender chicken over silky flat rice noodles in a fragrant slow-simmered aromatic broth topped with bean sprouts, fresh herbs, and lime.",
-      image: "/assets/images/menu/chicken-pho.jpg",
+      image: "/assets/images/menu/chicken-pho.jpg?v=2",
       badge: null,
       tags: ["Slow-Simmered Broth"],
       vegetarian: false,
