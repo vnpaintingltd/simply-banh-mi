@@ -287,14 +287,24 @@
     }
 
     const imgPosClass = item.imagePosition ? item.imagePosition : "";
-
-    return `
-      <article class="dish-card" data-dish-id="${item.id}" data-category="${item.category}">
-        <div class="dish-card__media">
+    const hasImage = Boolean(item.image);
+    const cardClass = hasImage ? "dish-card" : "dish-card dish-card--text-only";
+    const mediaHTML = hasImage
+      ? `<div class="dish-card__media">
           <img src="${item.image}" alt="${item.name} — ${item.categoryLabel} at Simply Banh Mi Lower Hutt" class="${imgPosClass}" loading="lazy" decoding="async">
           ${badgeHTML}
-        </div>
+        </div>`
+      : "";
+    const inlineBadgeHTML =
+      !hasImage && item.badge
+        ? `<span class="dish-card__inline-badge">${item.badge}</span>`
+        : "";
+
+    return `
+      <article class="${cardClass}" data-dish-id="${item.id}" data-category="${item.category}">
+        ${mediaHTML}
         <div class="dish-card__body">
+          ${inlineBadgeHTML}
           <div class="dish-card__top">
             <h3 class="dish-card__title">${item.name}</h3>
             ${priceHTML}

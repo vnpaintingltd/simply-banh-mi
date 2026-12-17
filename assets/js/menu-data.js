@@ -53,8 +53,7 @@ window.SIMPLY_BANH_MI_DATA = {
     { id: "pho", label: "Pho & Noodle Soups" },
     { id: "rice-sizzling", label: "Rice & Sizzling" },
     { id: "noodle-bowls", label: "Noodle Bowls" },
-    { id: "treats", label: "Buns, Rolls & Treats" },
-    { id: "drinks", label: "Coffee & Bubble Tea" }
+    { id: "treats", label: "Buns, Rolls & Treats" }
   ],
 
   items: [
@@ -166,7 +165,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Flaky mackerel simmered in savoury tomato sauce with crisp cucumber, pickled carrot, fresh coriander, and optional fresh chilli.",
-      image: "/assets/images/menu/fish-banh-mi.jpg",
+      image: null,
       badge: null,
       tags: ["Daily Baked Baguette"],
       addon: {
@@ -224,7 +223,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Char-grilled BBQ pork with chicken liver pâté, homemade Viet-style butter, melted mozzarella cheese, pickled carrot & daikon, cucumber, coriander, and optional chilli.",
-      image: "/assets/images/menu/bbq-pork-cheese-banh-mi.jpg",
+      image: null,
       badge: null,
       tags: ["Melted Mozzarella"],
       addon: {
@@ -245,7 +244,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Tender and juicy braised pork belly with Viet-style mayo, pickled carrot & radish, fresh coriander, and optional chilli on a freshly baked baguette.",
-      image: "/assets/images/menu/braised-pork-belly-banh-mi.jpg",
+      image: null,
       badge: "New Special",
       tags: ["Braised Pork Belly"],
       addon: {
@@ -305,7 +304,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Vietnamese spicy noodle soup featuring thick rice noodles and spicy lemongrass-infused broth, served with sliced beef, pork luncheon (chả), bean sprouts, coriander, onion, and spring onion.",
-      image: "/assets/images/menu/bun-bo-hue.jpg",
+      image: "/assets/images/menu/bun-bo-hue.jpg?v=2",
       badge: "Spicy Signature",
       tags: ["Lemongrass Broth"],
       vegetarian: false,
@@ -337,7 +336,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Five house-made pork wontons with sliced BBQ pork in our chef's aromatic broth with bean sprouts, bok choy, and optional egg noodles ($20.00).",
-      image: "/assets/images/menu/wonton-noodle-soup.jpg",
+      image: "/assets/images/menu/wonton-noodle-soup.jpg?v=2",
       badge: null,
       tags: ["5 Pork Wontons"],
       sizeOptions: [
@@ -380,7 +379,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Tender and juicy caramelised braised pork belly served over steamed jasmine rice with a fried egg and crisp garden salad.",
-      image: "/assets/images/menu/pork-rice-bowl.jpg",
+      image: null,
       badge: "New",
       tags: ["With Fried Egg"],
       vegetarian: false,
@@ -396,28 +395,12 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Steamed jasmine rice with crisp salad, fried egg, and your choice of BBQ Pork, Honey Soy Chicken, Lemongrass Beef, or Tofu.",
-      image: "/assets/images/menu/pork-rice-bowl.jpg",
+      image: null,
       badge: null,
       tags: ["4 Protein Choices"],
       variantOptions: ["BBQ Pork", "Honey Soy Chicken", "Lemongrass Beef", "Tofu"],
       vegetarian: false,
       featured: true
-    },
-    {
-      id: "bbq-pork-on-rice",
-      category: "rice-sizzling",
-      categoryLabel: "Rice & Sizzling",
-      name: "BBQ Pork on Rice",
-      subtitle: "Cơm Thịt Nướng",
-      inStorePrice: 16.0,
-      deliveryPrice: null,
-      description:
-        "Chef's marinated pork loin served with steamed rice, fresh salad, house pickles, fried egg, and signature dipping sauce.",
-      image: "/assets/images/menu/pork-rice-bowl.jpg",
-      badge: null,
-      tags: ["Chef's Marinated Pork"],
-      vegetarian: false,
-      featured: false
     },
 
     /* ===================== NOODLE BOWLS (5) ===================== */
@@ -463,7 +446,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Chef's marinated pork loin over rice vermicelli noodles, crisp salad, house pickles, signature sauce, and crushed roasted peanuts.",
-      image: "/assets/images/menu/beef-noodle-bowl.jpg",
+      image: "/assets/images/menu/bbq-pork-noodle-salad.jpg",
       badge: null,
       tags: ["Crushed Peanuts"],
       addon: {
@@ -484,7 +467,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Crispy homemade spring rolls served over rice vermicelli, cucumber, pickled carrot & radish, fresh mint, bean sprouts, and signature dressing.",
-      image: "/assets/images/menu/tofu-noodle-bowl.jpg",
+      image: "/assets/images/menu/spring-roll-noodle-salad.jpg",
       badge: null,
       tags: ["Homemade Spring Rolls"],
       variantOptions: ["Pork & Prawn Roll", "Vegetable Roll"],
@@ -501,14 +484,14 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Lemongrass tofu and homemade crispy vegetable spring roll over rice noodles, fresh salad, house sauce, topped with crushed peanuts and pickles.",
-      image: "/assets/images/menu/tofu-noodle-bowl.jpg",
+      image: null,
       badge: "Plant-Based",
       tags: ["Vegetarian"],
       vegetarian: true,
       featured: true
     },
 
-    /* ===================== BUNS, ROLLS & TREATS (7) ===================== */
+    /* ===================== BUNS, ROLLS & TREATS (8) ===================== */
     {
       id: "steamed-bao-bun",
       category: "treats",
@@ -519,7 +502,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Pillow-soft steamed bao buns stuffed with pickled carrot & daikon, cucumber, coriander, and your choice of BBQ Pork, Lemongrass Beef, Honey Soy Chicken, or Tofu.",
-      image: "/assets/images/menu/bao-buns.jpg",
+      image: null,
       badge: "Freshly Steamed",
       tags: ["4 Fillings"],
       sizeOptions: [
@@ -540,7 +523,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Three large golden crispy vegetarian spring rolls fried fresh to order and served with house dipping sauce.",
-      image: "/assets/images/menu/large-spring-rolls.jpg",
+      image: null,
       badge: null,
       tags: ["Vegetarian", "3 Pieces"],
       vegetarian: true,
@@ -594,7 +577,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Soft glazed bun filled with savoury Teriyaki Chicken or Pork, served warm either Steamed or golden Pan Fried.",
-      image: "/assets/images/menu/steamed-buns.jpg",
+      image: null,
       badge: null,
       tags: ["Steamed or Pan Fried"],
       variantOptions: ["Chicken · Steamed", "Chicken · Pan Fried", "Pork · Steamed", "Pork · Pan Fried"],
@@ -611,7 +594,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Soft, fluffy traditional Vietnamese steamed bun crafted fresh daily—available in Vegetarian ($5.00) or hearty Pork ($6.50).",
-      image: "/assets/images/menu/steamed-buns.jpg",
+      image: null,
       badge: null,
       tags: ["Vegetarian Option"],
       sizeOptions: [
@@ -639,12 +622,10 @@ window.SIMPLY_BANH_MI_DATA = {
       vegetarian: true,
       featured: true
     },
-
-    /* ===================== COFFEE & BUBBLE TEA (5) ===================== */
     {
       id: "vietnamese-coffee",
-      category: "drinks",
-      categoryLabel: "Coffee & Bubble Tea",
+      category: "treats",
+      categoryLabel: "Buns, Rolls & Treats",
       name: "Vietnamese Coffee",
       subtitle: "Cà Phê Sữa Nóng / Đá",
       inStorePrice: 5.5,
@@ -656,90 +637,6 @@ window.SIMPLY_BANH_MI_DATA = {
       badge: "Barista Espresso",
       tags: ["Vegetarian", "Hot or Iced"],
       variantOptions: ["Iced", "Hot"],
-      vegetarian: true,
-      featured: true
-    },
-    {
-      id: "fruit-tea",
-      category: "drinks",
-      categoryLabel: "Coffee & Bubble Tea",
-      name: "Fruit Tea",
-      subtitle: "Jasmine Green Tea & Fruit Juice Balls · 500ml / 700ml",
-      inStorePrice: 7.0,
-      deliveryPrice: null,
-      description:
-        "Refreshing jasmine green tea infused with fruit juice and popping juice balls. Choose Passion Fruit Mango, Strawberry Raspberry, or Green Apple Pineapple.",
-      image: "/assets/images/menu/bubble-tea.jpg",
-      badge: "500ml / 700ml",
-      tags: ["Vegetarian"],
-      sizeOptions: [
-        { label: "500ml", price: 7.0 },
-        { label: "700ml", price: 8.5 }
-      ],
-      variantOptions: ["Passion Fruit Mango", "Strawberry Raspberry", "Green Apple Pineapple"],
-      vegetarian: true,
-      featured: true
-    },
-    {
-      id: "fruit-fizzy",
-      category: "drinks",
-      categoryLabel: "Coffee & Bubble Tea",
-      name: "Fruit Fizzy",
-      subtitle: "Sparkling Soda Water & Juice Balls · 500ml / 700ml",
-      inStorePrice: 7.0,
-      deliveryPrice: null,
-      description:
-        "Crisp sparkling soda blended with fruit juice and popping juice balls. Available in Passion Fruit Mango, Strawberry Raspberry, or Green Apple Pineapple.",
-      image: "/assets/images/menu/bubble-tea.jpg",
-      badge: null,
-      tags: ["Vegetarian"],
-      sizeOptions: [
-        { label: "500ml", price: 7.0 },
-        { label: "700ml", price: 8.5 }
-      ],
-      variantOptions: ["Passion Fruit Mango", "Strawberry Raspberry", "Green Apple Pineapple"],
-      vegetarian: true,
-      featured: false
-    },
-    {
-      id: "creamy-milk-tea",
-      category: "drinks",
-      categoryLabel: "Coffee & Bubble Tea",
-      name: "Creamy Milk Tea",
-      subtitle: "Taro, Mango or Strawberry · 500ml / 700ml",
-      inStorePrice: 7.0,
-      deliveryPrice: null,
-      description:
-        "Velvety milk tea mixed with rich creamer and topped with your choice of Creamy Taro (brown sugar jelly ball), Creamy Mango, or Creamy Strawberry.",
-      image: "/assets/images/menu/bubble-tea.jpg",
-      badge: null,
-      tags: ["Vegetarian"],
-      sizeOptions: [
-        { label: "500ml", price: 7.0 },
-        { label: "700ml", price: 8.5 }
-      ],
-      variantOptions: ["Creamy Taro", "Creamy Mango", "Creamy Strawberry"],
-      vegetarian: true,
-      featured: true
-    },
-    {
-      id: "bubble-milk-tea",
-      category: "drinks",
-      categoryLabel: "Coffee & Bubble Tea",
-      name: "Bubble Milk Tea",
-      subtitle: "Brown Sugar, Classic Caramel or Thai · 500ml / 700ml",
-      inStorePrice: 7.0,
-      deliveryPrice: null,
-      description:
-        "Signature brewed Assam or Thai tea balanced with creamy milk, caramelised brown sugar or toasty caramel, and chewy jelly/coffee pearls.",
-      image: "/assets/images/menu/bubble-tea.jpg",
-      badge: "Popular",
-      tags: ["Vegetarian"],
-      sizeOptions: [
-        { label: "500ml", price: 7.0 },
-        { label: "700ml", price: 8.5 }
-      ],
-      variantOptions: ["Brown Sugar", "Classic / Caramel", "Thai Bubble Tea"],
       vegetarian: true,
       featured: true
     }

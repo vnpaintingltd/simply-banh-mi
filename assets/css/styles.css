@@ -1270,6 +1270,29 @@ h1, h2, h3, h4, p, figure, blockquote {
   backdrop-filter: blur(6px);
 }
 
+.dish-card--text-only {
+  border-top: 2px solid var(--brass);
+}
+
+.dish-card--text-only .dish-card__body {
+  padding-top: 1.55rem;
+}
+
+.dish-card__inline-badge {
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 0.2rem;
+  padding: 0.26rem 0.66rem;
+  border-radius: 999px;
+  background: var(--bg-espresso);
+  border: 1px solid rgba(198, 155, 83, 0.45);
+  color: var(--brass-light);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
 .dish-card__body {
   padding: 1.35rem 1.45rem 1.45rem;
   display: flex;
