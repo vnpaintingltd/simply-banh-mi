@@ -15,8 +15,8 @@ window.SIMPLY_BANH_MI_DATA = {
     delivereasyUrl: "https://www.delivereasy.co.nz/simply-banh-mi-lower-hutt-delivery",
     ubereatsUrl: "https://www.ubereats.com/nz/store/simply-banh-mi/h1Lz2eAgVVCJnpuqmqDrKQ",
     doordashUrl: "https://www.doordash.com/store/simply-banh-mi-lower-hutt-31536385/",
-    instagramUrl: "https://instagram.com/simply.banh.mi",
-    facebookUrl: "https://facebook.com/simplybanhminz",
+    instagramUrl: "https://www.instagram.com/simply_banhmi?gwpx=MTN3c2I4MHZ2NnN0NA==",
+    facebookUrl: "https://www.facebook.com/share/14xvy3oevHi/",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=292+High+Street,+Lower+Hutt+5010,+New+Zealand",
     hours: [
       { days: "Monday – Friday", time: "9:00am – 9:00pm" },
