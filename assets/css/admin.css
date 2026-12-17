@@ -8,6 +8,10 @@
   min-height: 100vh;
 }
 
+.admin-body [hidden] {
+  display: none !important;
+}
+
 /* Login Screen */
 .admin-login {
   min-height: 100vh;

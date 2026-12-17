@@ -1020,6 +1020,8 @@
           extras: clone(DEFAULT_DATA.extras)
         };
         markDirty(false);
+        const badge = document.getElementById("sync-status-badge");
+        if (badge) badge.textContent = "Menu mặc định (chưa lưu tuỳ chỉnh)";
         renderAll();
         showToast("Đã khôi phục menu mặc định.");
       } catch {
