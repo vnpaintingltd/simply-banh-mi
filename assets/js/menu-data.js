@@ -446,7 +446,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Chef's marinated pork loin over rice vermicelli noodles, crisp salad, house pickles, signature sauce, and crushed roasted peanuts.",
-      image: "/assets/images/menu/bbq-pork-noodle-salad.jpg",
+      image: "/assets/images/menu/bbq-pork-noodle-salad.jpg?v=2",
       badge: null,
       tags: ["Crushed Peanuts"],
       addon: {
