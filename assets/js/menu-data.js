@@ -577,7 +577,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Soft glazed bun filled with savoury Teriyaki Chicken or Pork, served warm either Steamed or golden Pan Fried.",
-      image: null,
+      image: "/assets/images/menu/teriyaki-bun.jpg",
       badge: null,
       tags: ["Steamed or Pan Fried"],
       variantOptions: ["Chicken · Steamed", "Chicken · Pan Fried", "Pork · Steamed", "Pork · Pan Fried"],
@@ -594,7 +594,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: null,
       description:
         "Soft, fluffy traditional Vietnamese steamed bun crafted fresh daily—available in Vegetarian ($5.00) or hearty Pork ($6.50).",
-      image: null,
+      image: "/assets/images/menu/steamed-buns.jpg?v=2",
       badge: null,
       tags: ["Vegetarian Option"],
       sizeOptions: [
