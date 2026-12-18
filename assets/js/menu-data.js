@@ -413,10 +413,10 @@ window.SIMPLY_BANH_MI_DATA = {
       inStorePrice: 15.0,
       deliveryPrice: 19.5,
       description:
-        "Fragrant lemongrass beef over vermicelli rice noodles with crisp lettuce, cucumber, house pickles, crushed roasted peanuts, and Virginia's signature sauce.",
+        "Fragrant lemongrass beef over vermicelli rice noodles with crisp lettuce, cucumber, house pickles, crushed roasted peanuts, and our signature house sauce.",
       image: "/assets/images/menu/beef-noodle-bowl.jpg",
       badge: null,
-      tags: ["Virginia's Sauce"],
+      tags: ["Signature Sauce"],
       vegetarian: false,
       featured: true
     },
@@ -429,10 +429,10 @@ window.SIMPLY_BANH_MI_DATA = {
       inStorePrice: 15.0,
       deliveryPrice: 19.5,
       description:
-        "Tender lemongrass chicken over vermicelli rice noodles with crisp lettuce, cucumber, house pickles, crushed roasted peanuts, and Virginia's signature sauce.",
+        "Tender lemongrass chicken over vermicelli rice noodles with crisp lettuce, cucumber, house pickles, crushed roasted peanuts, and our signature house sauce.",
       image: "/assets/images/menu/chicken-noodle-bowl.jpg",
       badge: null,
-      tags: ["Virginia's Sauce"],
+      tags: ["Signature Sauce"],
       vegetarian: false,
       featured: true
     },
@@ -538,7 +538,7 @@ window.SIMPLY_BANH_MI_DATA = {
       inStorePrice: 8.0,
       deliveryPrice: 10.4,
       description:
-        "Your choice of prawn or pork with rice noodles, crisp lettuce, carrot, and fresh coriander hand-rolled in translucent rice paper, served with Virginia's secret peanut dipping sauce.",
+        "Your choice of prawn or pork with rice noodles, crisp lettuce, carrot, and fresh coriander hand-rolled in translucent rice paper, served with our house peanut dipping sauce.",
       image: "/assets/images/menu/summer-rolls.jpg?v=2",
       badge: null,
       tags: ["Choice of Prawn or Pork", "2 Rolls"],
@@ -609,19 +609,19 @@ window.SIMPLY_BANH_MI_DATA = {
       featured: false
     },
     {
-      id: "virginias-caramel-flan",
+      id: "house-caramel-flan",
       category: "treats",
       categoryLabel: "Buns, Rolls & Treats",
-      name: "Virginia's Caramel Flan",
+      name: "House Caramel Flan",
       subtitle: "Bánh Flan Cốt Dừa",
       inStorePrice: 6.5,
       deliveryPrice: null,
       inStoreExclusive: true,
       description:
-        "Silky, rich caramelised custard crafted from Virginia's beloved family recipe. Recommended alongside an iced Vietnamese coffee.",
+        "Silky, rich caramelised custard crafted from our beloved family recipe. Recommended alongside an iced Vietnamese coffee.",
       image: "/assets/images/editorial-flan-coffee.jpg",
       imagePosition: "object-left",
-      badge: "Virginia's Recipe",
+      badge: "Family Recipe",
       tags: ["Vegetarian", "In-Store Exclusive"],
       vegetarian: true,
       featured: true

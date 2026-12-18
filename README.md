@@ -10,7 +10,7 @@ A bespoke, high-craft digital flagship for **Simply Banh Mi** at **292 High Stre
 ## Pages
 - `/` (`index.html`) — Flagship homepage featuring signature dishes, daily local-baker baguette story, interactive menu preview, live `Pacific/Auckland` open/closed indicator, and store details.
 - `/menu` (`menu.html`) — Complete interactive menu with In-Store Takeaway vs. Delivereasy Delivery pricing switcher, dietary/category filters, Pho meatball add-on, and interactive Takeaway Order List drawer.
-- `/vietnamese-food` (`vietnamese-food.html`) — Editorial culinary guide detailing Banh Mi, slow-simmered Pho, Southern Vietnamese vermicelli noodle bowls, hand-rolled summer rolls, Virginia's Caramel Flan, and Vietnamese Coffee.
+- `/vietnamese-food` (`vietnamese-food.html`) — Editorial culinary guide detailing Banh Mi, slow-simmered Pho, Southern Vietnamese vermicelli noodle bowls, hand-rolled summer rolls, House Caramel Flan, and Vietnamese Coffee.
 
 ## Store Details
 - **Address:** 292 High Street, Hutt Central, Lower Hutt 5010, New Zealand

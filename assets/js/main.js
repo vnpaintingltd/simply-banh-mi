@@ -607,7 +607,7 @@
       if (!noticeEl) return;
       if (pricingMode === "delivery") {
         noticeEl.innerHTML =
-          "Showing <strong>Delivereasy Delivery</strong> prices. Virginia’s Caramel Flan is freshly prepared for in-store takeaway only ($6.50).";
+          "Showing <strong>Delivereasy Delivery</strong> prices. House Caramel Flan is freshly prepared for in-store takeaway only ($6.50).";
       } else {
         noticeEl.innerHTML =
           "Showing <strong>In-Store Takeaway</strong> prices at 292 High Street, Lower Hutt. Build your list below to call ahead or keep handy at the counter.";
