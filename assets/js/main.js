@@ -915,8 +915,22 @@
   /* ------------------------------------------------------------------------
      8. Live Cloud CMS Sync (/api/menu)
      ------------------------------------------------------------------------ */
+  function syncEditorialDishImages() {
+    document.querySelectorAll("img[data-sync-dish-img]").forEach((img) => {
+      const dishId = img.getAttribute("data-sync-dish-img");
+      if (!dishId) return;
+      const item = DATA.items.find((d) => d.id === dishId);
+      if (!item) return;
+      const imgs = getItemImages(item);
+      if (imgs.length && img.getAttribute("src") !== imgs[0]) {
+        img.src = imgs[0];
+      }
+    });
+  }
+
   async function syncMenuFromCloud() {
-    if (!document.getElementById("home-menu-grid") && !document.getElementById("full-menu-grid")) {
+    const hasEditorialSync = Boolean(document.querySelector("img[data-sync-dish-img]"));
+    if (!document.getElementById("home-menu-grid") && !document.getElementById("full-menu-grid") && !hasEditorialSync) {
       return;
     }
     try {
@@ -936,6 +950,7 @@
         DATA.extras = cloud.extras;
       }
 
+      syncEditorialDishImages();
       if (typeof renderHomeCallback === "function") renderHomeCallback();
       if (typeof renderMenuCallback === "function") renderMenuCallback();
     } catch {

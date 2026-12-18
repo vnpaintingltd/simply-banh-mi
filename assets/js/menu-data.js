@@ -267,7 +267,7 @@ window.SIMPLY_BANH_MI_DATA = {
       deliveryPrice: 23.4,
       description:
         "Tender Vietnamese beef slices and flat rice noodles in a fragrant, slow-simmered traditional broth topped with fresh herbs and served with house chilli dipping sauce.",
-      image: "/assets/images/menu/beef-pho.jpg",
+      image: "/assets/images/menu/beef-pho.jpg?v=2",
       badge: "Slow-Simmered",
       tags: ["House Chilli Sauce"],
       addon: {
