@@ -110,6 +110,37 @@
   box-shadow: 0 0 0 3px rgba(142, 27, 50, 0.12);
 }
 
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap input {
+  padding-right: 4.2rem !important;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.28rem 0.6rem;
+  border: 1px solid rgba(31, 23, 20, 0.16);
+  border-radius: var(--radius-sm);
+  background: var(--bg-ivory);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--crimson);
+  border-color: var(--crimson);
+}
+
 .field--checks {
   display: flex;
   flex-direction: column;

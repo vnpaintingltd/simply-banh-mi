@@ -129,6 +129,17 @@
     const form = document.getElementById("admin-login-form");
     const errEl = document.getElementById("login-error");
     const submitBtn = document.getElementById("login-submit-btn");
+    const passwordInput = document.getElementById("login-password");
+    const toggleBtn = document.getElementById("toggle-password-btn");
+
+    if (toggleBtn && passwordInput) {
+      toggleBtn.addEventListener("click", () => {
+        const show = passwordInput.type === "password";
+        passwordInput.type = show ? "text" : "password";
+        toggleBtn.textContent = show ? "Ẩn" : "Hiện";
+        toggleBtn.setAttribute("aria-label", show ? "Ẩn mật khẩu" : "Hiện mật khẩu");
+      });
+    }
 
     if (form) {
       form.addEventListener("submit", async (e) => {

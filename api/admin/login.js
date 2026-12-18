@@ -14,15 +14,21 @@ export default async function handler(req, res) {
   if (req.method === 'POST') {
     try {
       const body = await readJsonBody(req, 64 * 1024);
-      const expectedUser = process.env.ADMIN_USERNAME || 'admin';
+      const expectedUser = (process.env.ADMIN_USERNAME || 'admin').trim();
       const expectedPass = process.env.ADMIN_PASSWORD;
 
       if (!expectedPass) {
         return res.status(500).json({ error: 'Chưa cấu hình ADMIN_PASSWORD trên máy chủ.' });
       }
 
-      const usernameOk = safeEqual(String(body.username || '').trim(), expectedUser);
-      const passwordOk = safeEqual(String(body.password || ''), expectedPass);
+      const usernameOk = safeEqual(
+        String(body.username || '').trim().toLowerCase(),
+        expectedUser.toLowerCase()
+      );
+      const passwordOk = safeEqual(
+        String(body.password || '').trim(),
+        String(expectedPass).trim()
+      );
 
       if (!usernameOk || !passwordOk) {
         return res.status(401).json({ error: 'Sai tên đăng nhập hoặc mật khẩu.' });
