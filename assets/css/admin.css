@@ -41,6 +41,11 @@
   gap: 0.9rem;
 }
 
+.admin-login__brand .brand-mark__crest {
+  width: 56px;
+  height: 56px;
+}
+
 .admin-login__desc {
   font-size: 0.9rem;
   color: var(--ink-muted);

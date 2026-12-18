@@ -419,9 +419,12 @@ h1, h2, h3, h4, p, figure, blockquote {
 }
 
 .brand-mark__crest {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 
 .brand-mark__text {
@@ -2172,6 +2175,11 @@ h1, h2, h3, h4, p, figure, blockquote {
   .footer-grid,
   .craft-notes {
     grid-template-columns: 1fr;
+  }
+
+  .brand-mark__crest {
+    width: 38px;
+    height: 38px;
   }
 
   .brand-mark__sub {
