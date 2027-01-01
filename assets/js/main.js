@@ -350,10 +350,17 @@
         </div>`
       : "";
 
+    const zoomHintHTML = hasImage
+      ? `<span class="dish-card__zoom-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </span>`
+      : "";
+
     const mediaHTML = hasImage
-      ? `<div class="dish-card__media" data-gallery-images="${escapeHtml(JSON.stringify(images))}" data-gallery-current="0">
+      ? `<div class="dish-card__media" data-gallery-images="${escapeHtml(JSON.stringify(images))}" data-gallery-current="0" data-lightbox-title="${escapeHtml(item.name)}" data-lightbox-subtitle="${escapeHtml(item.subtitle || item.categoryLabel || "")}" role="button" tabindex="0" aria-label="View full photo of ${escapeHtml(item.name)}">
           <img src="${escapeHtml(images[0])}" alt="${escapeHtml(item.name)} — ${escapeHtml(item.categoryLabel)} at Simply Banh Mi Lower Hutt" class="${escapeHtml(imgPosClass)}" loading="lazy" decoding="async">
           ${badgeHTML}
+          ${zoomHintHTML}
           ${galleryNavHTML}
         </div>`
       : "";
@@ -959,6 +966,208 @@
   }
 
   /* ------------------------------------------------------------------------
+     9. Full-Size Original Dish Photo Lightbox
+     ------------------------------------------------------------------------ */
+  function initPhotoLightbox() {
+    const hasDishMedia =
+      document.getElementById("home-menu-grid") ||
+      document.getElementById("full-menu-grid") ||
+      document.querySelector(".pillar-card__media");
+    if (!hasDishMedia) return;
+
+    const lightbox = document.createElement("div");
+    lightbox.id = "photo-lightbox";
+    lightbox.className = "photo-lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightbox.setAttribute("aria-label", "Full-size dish photo");
+    lightbox.innerHTML = `
+      <div class="photo-lightbox__backdrop" data-lightbox-close></div>
+      <div class="photo-lightbox__dialog">
+        <button type="button" class="photo-lightbox__close" data-lightbox-close aria-label="Close photo viewer">&times;</button>
+        <div class="photo-lightbox__stage">
+          <button type="button" class="photo-lightbox__nav photo-lightbox__nav--prev" data-lightbox-prev aria-label="Previous photo" hidden>&lsaquo;</button>
+          <img class="photo-lightbox__img" src="" alt="">
+          <button type="button" class="photo-lightbox__nav photo-lightbox__nav--next" data-lightbox-next aria-label="Next photo" hidden>&rsaquo;</button>
+        </div>
+        <div class="photo-lightbox__caption">
+          <div>
+            <p class="photo-lightbox__title"></p>
+            <p class="photo-lightbox__subtitle"></p>
+          </div>
+          <span class="photo-lightbox__counter" hidden></span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(lightbox);
+
+    const imgEl = lightbox.querySelector(".photo-lightbox__img");
+    const titleEl = lightbox.querySelector(".photo-lightbox__title");
+    const subtitleEl = lightbox.querySelector(".photo-lightbox__subtitle");
+    const counterEl = lightbox.querySelector(".photo-lightbox__counter");
+    const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
+    const nextBtn = lightbox.querySelector("[data-lightbox-next]");
+    const closeBtn = lightbox.querySelector(".photo-lightbox__close");
+
+    let currentImages = [];
+    let currentIndex = 0;
+    let currentTitle = "";
+    let lastOpener = null;
+    let prevOverflow = "";
+    let touchStartX = null;
+
+    function updateSlide() {
+      if (!currentImages.length) return;
+      const src = currentImages[currentIndex];
+      imgEl.src = src;
+      imgEl.alt = currentTitle
+        ? `${currentTitle} — full original photo`
+        : "Full original dish photo";
+      const multi = currentImages.length > 1;
+      prevBtn.hidden = !multi;
+      nextBtn.hidden = !multi;
+      counterEl.hidden = !multi;
+      if (multi) {
+        counterEl.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+      }
+    }
+
+    function openLightbox({ images, index = 0, title = "", subtitle = "", opener = null }) {
+      if (!images || !images.length) return;
+      currentImages = images;
+      currentIndex = ((index % images.length) + images.length) % images.length;
+      currentTitle = title;
+      lastOpener = opener;
+      titleEl.textContent = title;
+      subtitleEl.textContent = subtitle;
+      subtitleEl.hidden = !subtitle;
+      updateSlide();
+
+      prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeLightbox() {
+      if (!lightbox.classList.contains("is-open")) return;
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = prevOverflow;
+      if (lastOpener && typeof lastOpener.focus === "function") {
+        lastOpener.focus({ preventScroll: true });
+      }
+      lastOpener = null;
+    }
+
+    function stepSlide(delta) {
+      if (currentImages.length < 2) return;
+      currentIndex = (currentIndex + delta + currentImages.length) % currentImages.length;
+      updateSlide();
+    }
+
+    function handleTrigger(el) {
+      const dishMedia = el.closest(".dish-card__media");
+      if (dishMedia) {
+        let imgs = [];
+        try {
+          imgs = JSON.parse(dishMedia.dataset.galleryImages || "[]");
+        } catch {
+          imgs = [];
+        }
+        if (!imgs.length) {
+          const fallbackImg = dishMedia.querySelector("img");
+          if (fallbackImg) imgs = [fallbackImg.getAttribute("src")];
+        }
+        const curIdx = parseInt(dishMedia.dataset.galleryCurrent || "0", 10) || 0;
+        openLightbox({
+          images: imgs.filter(Boolean),
+          index: curIdx,
+          title: dishMedia.dataset.lightboxTitle || "",
+          subtitle: dishMedia.dataset.lightboxSubtitle || "",
+          opener: dishMedia
+        });
+        return;
+      }
+
+      const pillarMedia = el.closest(".pillar-card__media");
+      if (pillarMedia) {
+        const pImg = pillarMedia.querySelector("img");
+        if (!pImg) return;
+        const card = pillarMedia.closest(".pillar-card");
+        const titleNode = card ? card.querySelector(".card-title") : null;
+        const metaNode = card ? card.querySelector(".pillar-card__meta") : null;
+        openLightbox({
+          images: [pImg.getAttribute("src")],
+          index: 0,
+          title: titleNode ? titleNode.textContent.trim() : (pImg.alt || ""),
+          subtitle: metaNode ? metaNode.textContent.trim() : "",
+          opener: pillarMedia
+        });
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-gallery-nav]")) return;
+      const trigger = e.target.closest(".dish-card__media, .pillar-card__media");
+      if (!trigger) return;
+      handleTrigger(trigger);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.classList.contains("is-open")) {
+        if (e.key === "Escape") {
+          closeLightbox();
+        } else if (e.key === "ArrowLeft") {
+          stepSlide(-1);
+        } else if (e.key === "ArrowRight") {
+          stepSlide(1);
+        }
+        return;
+      }
+
+      if (e.key === "Enter" || e.key === " ") {
+        const active = document.activeElement;
+        if (active && active.matches(".dish-card__media, .pillar-card__media")) {
+          e.preventDefault();
+          handleTrigger(active);
+        }
+      }
+    });
+
+    lightbox.querySelectorAll("[data-lightbox-close]").forEach((btn) => {
+      btn.addEventListener("click", closeLightbox);
+    });
+    prevBtn.addEventListener("click", () => stepSlide(-1));
+    nextBtn.addEventListener("click", () => stepSlide(1));
+
+    const stage = lightbox.querySelector(".photo-lightbox__stage");
+    stage.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches && e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+        }
+      },
+      { passive: true }
+    );
+    stage.addEventListener(
+      "touchend",
+      (e) => {
+        if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 48) {
+          stepSlide(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
@@ -969,6 +1178,7 @@
     initHomePreview();
     initFullMenuPage();
     initOrderDrawer();
+    initPhotoLightbox();
     syncMenuFromCloud();
   });
 })();
