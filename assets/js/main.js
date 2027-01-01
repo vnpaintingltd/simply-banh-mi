@@ -984,12 +984,12 @@
     lightbox.setAttribute("aria-label", "Full-size dish photo");
     lightbox.innerHTML = `
       <div class="photo-lightbox__backdrop" data-lightbox-close></div>
+      <button type="button" class="photo-lightbox__close" data-lightbox-close aria-label="Close photo viewer">&times;</button>
+      <button type="button" class="photo-lightbox__nav photo-lightbox__nav--prev" data-lightbox-prev aria-label="Previous photo" hidden>&lsaquo;</button>
+      <button type="button" class="photo-lightbox__nav photo-lightbox__nav--next" data-lightbox-next aria-label="Next photo" hidden>&rsaquo;</button>
       <div class="photo-lightbox__dialog">
-        <button type="button" class="photo-lightbox__close" data-lightbox-close aria-label="Close photo viewer">&times;</button>
         <div class="photo-lightbox__stage">
-          <button type="button" class="photo-lightbox__nav photo-lightbox__nav--prev" data-lightbox-prev aria-label="Previous photo" hidden>&lsaquo;</button>
           <img class="photo-lightbox__img" src="" alt="">
-          <button type="button" class="photo-lightbox__nav photo-lightbox__nav--next" data-lightbox-next aria-label="Next photo" hidden>&rsaquo;</button>
         </div>
         <div class="photo-lightbox__caption">
           <div>
@@ -1056,6 +1056,7 @@
       lightbox.classList.remove("is-open");
       lightbox.setAttribute("aria-hidden", "true");
       document.body.style.overflow = prevOverflow;
+      imgEl.removeAttribute("src");
       if (lastOpener && typeof lastOpener.focus === "function") {
         lastOpener.focus({ preventScroll: true });
       }
